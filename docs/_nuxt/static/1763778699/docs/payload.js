@@ -1,0 +1,1 @@
+__NUXT_JSONP__("/docs", {data:[{docsData:null,categories:[],loadingNav:true}],fetch:{},mutations:void 0});

@@ -1,0 +1,1 @@
+window.__NUXT__=(function(a){return {staticAssetsBase:"\u002Fknowledge-base\u002F_nuxt\u002Fstatic\u002F1763778699",layout:"default",error:a,serverRendered:true,routePath:"\u002Fdocs\u002Fposit-infrastructure\u002Fmemory-usage-in-smr01",config:{_app:{basePath:"\u002Fknowledge-base\u002F",assetsPath:"\u002Fknowledge-base\u002F_nuxt\u002F",cdnURL:a}}}}(null));

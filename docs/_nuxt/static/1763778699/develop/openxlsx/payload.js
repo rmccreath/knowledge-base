@@ -1,0 +1,1 @@
+__NUXT_JSONP__("/develop/openxlsx", {data:[{}],fetch:{},mutations:void 0});

@@ -1,0 +1,1 @@
+__NUXT_JSONP__("/develop/sql-in-r", {data:[{}],fetch:{},mutations:void 0});

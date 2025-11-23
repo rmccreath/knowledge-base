@@ -1,0 +1,1 @@
+__NUXT_JSONP__("/docs/posit-infrastructure/posit20support", (function(a){return {data:[{docsData:a,categories:[],loadingNav:true},{source:"# Error\n\nError loading document. Please try again later.",docsData:a,loading:false}],fetch:{},mutations:void 0}}(null)));

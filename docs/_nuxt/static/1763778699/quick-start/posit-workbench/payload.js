@@ -1,0 +1,1 @@
+__NUXT_JSONP__("/quick-start/posit-workbench", {data:[{}],fetch:{},mutations:void 0});

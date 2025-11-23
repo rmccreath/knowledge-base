@@ -1,0 +1,1 @@
+__NUXT_JSONP__("/develop/introduction-to-git", {data:[{}],fetch:{},mutations:void 0});

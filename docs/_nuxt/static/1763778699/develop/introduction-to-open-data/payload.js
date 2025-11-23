@@ -1,0 +1,1 @@
+__NUXT_JSONP__("/develop/introduction-to-open-data", {data:[{}],fetch:{},mutations:void 0});

@@ -1,0 +1,1 @@
+__NUXT_JSONP__("/docs/posit-infrastructure/acceptable20usage20policy20for20posit20workbench", (function(a){return {data:[{docsData:a,categories:[],loadingNav:true},{source:"# Error\n\nError loading document. Please try again later.",docsData:a,loading:false}],fetch:{},mutations:void 0}}(null)));

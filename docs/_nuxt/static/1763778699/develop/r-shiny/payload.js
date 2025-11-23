@@ -1,0 +1,1 @@
+__NUXT_JSONP__("/develop/r-shiny", {data:[{}],fetch:{},mutations:void 0});

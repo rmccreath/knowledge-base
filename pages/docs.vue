@@ -39,24 +39,18 @@
         >
           <b-list-group-item
             v-for="r in searchResults"
-            :key="r.name"
-            :to="{
-              path: '/docs/' + r.path.split('/')[0],
-              query: { doc: r.name },
-            }"
+            :key="r.id"
+            :to="'/knowledge-base/docs/' + r.urlPath"
             @click="search = ''"
           >
             <div class="d-flex flex-row">
-              <i class="mx-2">{{ r.path.split("/")[0] }}: </i>
+              <i class="mx-2">{{ r.category }}: </i>
               <NuxtLink
-                :to="{
-                  path: '/docs/' + r.path.split('/')[0],
-                  query: { doc: r.name },
-                }"
+                :to="'/knowledge-base/docs/' + r.urlPath"
                 @click="search = ''"
                 class="mx-2 align-middle"
               >
-                <div>{{ r.name.split(".")[0] }}</div>
+                <div>{{ r.title }}</div>
               </NuxtLink>
             </div>
           </b-list-group-item>
@@ -89,13 +83,13 @@
                     class="mr-2"
                   ></eva-icon
                 ></span>
-                {{ selectedDoc.name || "Docs" }}
+                {{ currentDocument ? currentDocument.title : "Docs" }}
               </b-button>
             </div>
             <div>
               <b-button-toolbar
                 v-b-toggle.collapse-1
-                v-show="$route.query.doc && $route.query.doc != 'README.md'"
+                v-show="currentDocument && !currentDocument.isReadme"
                 class="d-md-none"
               >
                 <b-button-group class="mx-1">
@@ -116,43 +110,53 @@
 
         <b-collapse id="collapse-1" class="d-md-block" v-if="!loadingNav">
           <b-nav vertical>
-            <b-nav-item
-              v-for="item in docs"
-              :key="item.name"
-              :to="{ path: '/docs/' + item.path }"
-              :active="
-                $route.params.doc ? $route.params.doc == item._path : false
-              "
-              @click="selectedDoc = item"
-            >
-              {{ item.name.split(".")[0] }}
+            <div v-for="category in categories" :key="category.id">
+              <!-- Category (README) Link with separate expand/collapse icon -->
+              <div class="category-item-wrapper">
+                <span
+                  v-if="category.documents.length > 0"
+                  class="category-expand-icon"
+                  @click.stop="toggleCategory(category)"
+                >
+                  <eva-icon
+                    :name="isCategoryExpanded(category) ? 'chevron-down-outline' : 'chevron-right-outline'"
+                    fill="#bd27b9"
+                  ></eva-icon>
+                </span>
+                <b-nav-item
+                  :to="'/docs/' + category.slug"
+                  :active="isActiveCategory(category)"
+                  class="category-item"
+                >
+                  {{ category.name }}
+                </b-nav-item>
+              </div>
 
-              <eva-icon
-                v-if="(item.type == 'dir') & (item.name != 'Glossary')"
-                name="chevron-down-outline"
-                fill="#bd27b9"
-              ></eva-icon>
-              <b-nav-item
-                v-if="item._path.startsWith(selectedDoc._path)"
-                v-for="child in item.children"
-                :key="child.name"
-                :to="{
-                  path: '/docs/' + item.path,
-                  query: { doc: child.name },
-                }"
-                :active="
-                  $route.query.doc ? $route.query.doc == child.name : false
-                "
-                :class="[
-                  $route.query.doc && $route.query.doc == child.name
-                    ? 'active'
-                    : 'not-active',
-                ]"
-                @click="selectedDoc = child"
-              >
-                {{ child.name.split(".")[0] }}
-              </b-nav-item>
-            </b-nav-item>
+              <!-- Documents within category (shown when expanded) -->
+              <div v-if="isCategoryExpanded(category)" class="document-list">
+                <b-nav-item
+                  v-for="doc in category.documents"
+                  :key="doc.id"
+                  :to="'/docs/' + doc.urlPath"
+                  :active="isActiveDocument(doc)"
+                  class="document-item"
+                >
+                  {{ doc.title }}
+                </b-nav-item>
+
+                <!-- Subcategories (recursive support) -->
+                <div v-for="subcat in category.subcategories" :key="subcat.id" class="subcategory">
+                  <b-nav-item
+                    :to="'/docs/' + subcat.slug"
+                    :active="isActiveCategory(subcat)"
+                    class="subcategory-item"
+                  >
+                    {{ subcat.name }}
+                  </b-nav-item>
+                  <!-- Could add recursive document rendering here for nested subcategories -->
+                </div>
+              </div>
+            </div>
           </b-nav>
         </b-collapse>
 
@@ -167,7 +171,7 @@
       <b-col md="8" lg="9" fluid v-if="!loadingNav">
         <div id="collapse-1" class="d-md-block d-none d-md-block">
           <b-button-toolbar
-            v-show="$route.query.doc && $route.query.doc != 'README.md'"
+            v-show="currentDocument && !currentDocument.isReadme"
             class="justify-content-end"
           >
             <b-button-group class="gh-button mx-1">
@@ -200,114 +204,248 @@
 export default {
   name: "Docs",
   watch: {
-    $route() {},
+    $route(to) {
+      this.findCurrentDocument();
+
+      // Auto-expand category when navigating to it
+      const pathMatch = to.params.pathMatch;
+      if (pathMatch) {
+        const segments = pathMatch.split('/').filter(s => s);
+        if (segments.length > 0) {
+          const categorySlug = segments[0];
+          const category = this.categories.find(c => c.slug === categorySlug);
+          if (category && !this.expandedCategories.has(category.id)) {
+            this.expandedCategories.add(category.id);
+            this.expandedCategories = new Set(this.expandedCategories);
+          }
+        }
+      }
+    },
   },
 
   data() {
     return {
       login: null,
-      docs: [],
-      selectedDoc: {},
-      mdContent: "Boo",
+      categories: [],
+      docsData: null,
+      expandedCategories: new Set(),
       loadingNav: true,
       search: "",
+      currentDocument: null,
     };
   },
 
   computed: {
     searchResults() {
-      if (!this.search) return [];
+      if (!this.search || !this.docsData) return [];
 
-      let subdocs = this.docs.map((d) => d.children).flat();
+      // Use the search index from metadata if available
+      if (this.docsData.metadata && this.docsData.metadata.searchIndex) {
+        const query = this.search.toLowerCase();
+        return this.docsData.metadata.searchIndex.filter(
+          (item) =>
+            item.title.toLowerCase().includes(query) ||
+            item.description.toLowerCase().includes(query) ||
+            item.tags.some((tag) => tag.toLowerCase().includes(query))
+        );
+      }
 
-      let results = subdocs.filter((d) =>
-        d.name.toLowerCase().includes(this.search.toLowerCase())
-      );
-
+      // Fallback to manual search
+      const results = [];
+      this.categories.forEach((category) => {
+        if (category.readme && category.readme.title.toLowerCase().includes(this.search.toLowerCase())) {
+          results.push(category.readme);
+        }
+        category.documents.forEach((doc) => {
+          if (doc.title.toLowerCase().includes(this.search.toLowerCase())) {
+            results.push(doc);
+          }
+        });
+      });
       return results;
     },
   },
 
   methods: {
     openGithub() {
-      let link = this.selectedDoc.children.find(
-        (d) => d.name == this.$route.query.doc
-      );
+      if (!this.currentDocument) return;
 
-      window.open(link.html_url, "_blank");
+      const githubUrl = `https://github.com/Public-Health-Scotland/technical-docs/blob/main/${this.currentDocument.path}`;
+      window.open(githubUrl, "_blank");
     },
-  },
 
-  async created() {
-    let docs = await this.$axios
-      .get("/repos/Public-Health-Scotland/technical-docs/contents/", {
-        baseURL: "https://api.github.com",
-        headers: {},
-      })
-      .then((r) => r.data);
-
-    docs = docs.filter((d) => !d.name.startsWith("."));
-    docs = docs.filter((d) => !d.name.startsWith("CONTRIBUTING"));
-    docs = docs.filter((d) => !d.name.startsWith("CODE_OF_CONDUCT"));
-    docs = docs.filter((d) => !d.name.startsWith("README"));
-
-    let getSubDocs = async (docs) => {
-      for (let doc of docs) {
-        doc._path = doc.path
-          .replace(/\//g, "-")
-          .replace(/\s/g, "_")
-          .split(".")[0];
-        if (doc.type == "dir") {
-          let subDocs = await this.$axios
-            .get(
-              "/repos/Public-Health-Scotland/technical-docs/contents/" +
-                doc.path,
-              {
-                baseURL: "https://api.github.com",
-                headers: {},
-              }
-            )
-            .then((r) => r.data);
-
-          subDocs = subDocs.filter((d) => !d.name.startsWith("."));
-          subDocs = subDocs.filter((d) => !d.name.startsWith("README"));
-          subDocs = subDocs.filter((d) => d.name.endsWith(".md"));
-          doc.children = subDocs;
-          getSubDocs(subDocs);
-        }
+    toggleCategory(category) {
+      if (this.expandedCategories.has(category.id)) {
+        this.expandedCategories.delete(category.id);
+      } else {
+        this.expandedCategories.add(category.id);
       }
-      return docs;
-    };
-    this.docs = await getSubDocs(docs);
+      // Force reactivity update
+      this.expandedCategories = new Set(this.expandedCategories);
+    },
 
-    // Sort glossary to the end
-    this.docs.sort((a, b) => {
-      if (a.name == "Glossary") return 1;
-      if (b.name == "Glossary") return -1;
-      return 0;
-    });
+    isCategoryExpanded(category) {
+      return this.expandedCategories.has(category.id);
+    },
 
-    // If $route.params.doc is set,  we need to set the selectedDoc
-    if (this.$route.params.doc) {
-      let doc = this.docs.find((d) => d.path == this.$route.params.doc);
+    isActiveCategory(category) {
+      // Check if current route matches this category's README
+      const pathMatch = this.$route.params.pathMatch;
+      if (!pathMatch) return false;
 
-      // If its not found look in the children
-      if (!doc) {
-        for (let i = 0; i < this.docs.length; i++) {
-          let d = this.docs[i];
-          if (d.children) {
-            doc = d.children.find((c) => c.name == this.$route.params.doc);
-            if (doc) {
-              break;
-            }
+      const segments = pathMatch.split('/').filter(s => s);
+      return segments.length === 1 && segments[0] === category.slug;
+    },
+
+    isActiveDocument(doc) {
+      // Check if current route matches this document
+      const pathMatch = this.$route.params.pathMatch;
+      if (!pathMatch) return false;
+
+      return pathMatch === doc.urlPath;
+    },
+
+    findCurrentDocument() {
+      // Find and set the current document based on route
+      const pathMatch = this.$route.params.pathMatch;
+      if (!pathMatch) {
+        this.currentDocument = null;
+        return;
+      }
+
+      const segments = pathMatch.split('/').filter(s => s);
+
+      for (const category of this.categories) {
+        // Check if viewing category README
+        if (segments.length === 1 && segments[0] === category.slug) {
+          this.currentDocument = category.readme;
+          return;
+        }
+
+        // Check documents in category
+        for (const doc of category.documents) {
+          if (doc.urlPath === pathMatch) {
+            this.currentDocument = doc;
+            return;
           }
         }
       }
 
-      if (doc) this.selectedDoc = doc;
+      this.currentDocument = null;
+    },
+  },
+
+  // asyncData runs during static generation AND on client navigation
+  async asyncData({ $axios, payload }) {
+    // During static generation, use the payload if provided
+    if (payload && payload.docsData && payload.docsData.categories) {
+      const categories = payload.docsData.categories.sort((a, b) => {
+        if (a.name === "Glossary") return 1;
+        if (b.name === "Glossary") return -1;
+        return 0;
+      });
+
+      return {
+        docsData: payload.docsData,
+        categories,
+        loadingNav: false,
+      };
     }
 
-    this.loadingNav = false;
+    // If in static generation without payload, child will provide data
+    // Return empty state to avoid blocking the build
+    if (process.static && !payload) {
+      return {
+        docsData: null,
+        categories: [],
+        loadingNav: true,
+      };
+    }
+
+    // Client-side navigation fallback (dev mode and browser navigation)
+    try {
+      const docsData = await $axios
+        .get("/knowledge-base/docs.json")
+        .catch(() =>
+          $axios.get(
+            "https://raw.githubusercontent.com/Public-Health-Scotland/technical-docs/main/dist/docs.json"
+          )
+        )
+        .then((r) => r.data);
+
+      if (!docsData || !docsData.categories) {
+        // Return empty state rather than erroring - child routes may provide data
+        return {
+          docsData: null,
+          categories: [],
+          loadingNav: true,
+        };
+      }
+
+      const categories = docsData.categories.sort((a, b) => {
+        if (a.name === "Glossary") return 1;
+        if (b.name === "Glossary") return -1;
+        return 0;
+      });
+
+      return {
+        docsData,
+        categories,
+        loadingNav: false,
+      };
+    } catch (error) {
+      // Don't error - just return empty state for child routes to handle
+      return {
+        docsData: null,
+        categories: [],
+        loadingNav: true,
+      };
+    }
+  },
+
+  async mounted() {
+    // If docsData wasn't loaded in asyncData (e.g., during static generation),
+    // fetch it now on the client side
+    if (!this.docsData || this.categories.length === 0) {
+      try {
+        const docsData = await this.$axios
+          .get("/knowledge-base/docs.json")
+          .then((r) => r.data);
+
+        if (docsData && docsData.categories) {
+          this.categories = docsData.categories.sort((a, b) => {
+            if (a.name === "Glossary") return 1;
+            if (b.name === "Glossary") return -1;
+            return 0;
+          });
+          this.docsData = docsData;
+          this.loadingNav = false;
+        }
+      } catch (error) {
+        console.warn("Failed to load navigation data:", error.message);
+      }
+    }
+
+    // Store in Vuex if available
+    if (this.docsData) {
+      this.$store?.commit?.("setDocsData", this.docsData);
+    }
+
+    // Auto-expand category if viewing a document within it
+    const pathMatch = this.$route.params.pathMatch;
+    if (pathMatch) {
+      const segments = pathMatch.split('/').filter(s => s);
+      if (segments.length > 0) {
+        const categorySlug = segments[0];
+        const category = this.categories.find(c => c.slug === categorySlug);
+        if (category) {
+          this.expandedCategories.add(category.id);
+        }
+      }
+    }
+
+    // Find current document for GitHub button
+    this.findCurrentDocument();
   },
 };
 </script>
@@ -374,5 +512,63 @@ a li {
 }
 .md-doc img {
   max-width: 100%;
+}
+
+/* External link styling */
+.md-doc a[target="_blank"]::after {
+  content: " ↗";
+  font-size: 0.8em;
+  vertical-align: super;
+  color: #6c757d;
+  margin-left: 2px;
+}
+
+.md-doc a[target="_blank"]:hover::after {
+  color: #bd27b9;
+}
+
+/* Navigation styling */
+.category-item-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.category-expand-icon {
+  position: absolute;
+  left: -8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  z-index: 10;
+  transition: transform 0.2s ease;
+}
+
+.category-expand-icon:hover {
+  transform: scale(1.1);
+}
+
+.category-item {
+  font-weight: 500;
+  flex: 1;
+  padding-left: 20px !important;
+}
+
+.document-list {
+  margin-left: 1rem;
+}
+
+.document-item {
+  font-size: 0.9rem;
+  padding-left: 1.5rem;
+}
+
+.subcategory {
+  margin-left: 1rem;
+}
+
+.subcategory-item {
+  font-style: italic;
 }
 </style>

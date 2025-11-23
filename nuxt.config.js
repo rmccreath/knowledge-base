@@ -3,18 +3,73 @@ export default {
    ** Nuxt rendering mode
    ** See https://nuxtjs.org/api/configuration-mode
    */
-  ssr: false,
+  ssr: true,  // Enable SSR for static generation
   /*
    ** Nuxt target
    ** See https://nuxtjs.org/api/configuration-target
    */
-  // target: 'static',
+  target: 'static',
   router: {
     base: "/knowledge-base/",
+    middleware: ['docs-redirect'], // Phase 1: Handle URL redirects
   },
   generate: {
     fallback: true,
     dir: "docs",
+    routes: async () => {
+      // Generate routes for all documentation pages from docs.json
+      const fs = require('fs');
+      const path = require('path');
+
+      const docsJsonPath = path.join(__dirname, 'static', 'docs.json');
+
+      if (!fs.existsSync(docsJsonPath)) {
+        console.warn('⚠️  docs.json not found, skipping route generation');
+        return [];
+      }
+
+      const docsData = JSON.parse(fs.readFileSync(docsJsonPath, 'utf8'));
+      const routes = [];
+
+      // Helper function to recursively extract routes with payloads
+      function extractRoutes(categories) {
+        for (const category of categories) {
+          // Add category README route with payload
+          if (category.readme) {
+            routes.push({
+              route: `/docs/${category.slug}`,
+              payload: {
+                document: category.readme,
+                category: category,
+                docsData: docsData  // Include full data for navigation
+              }
+            });
+          }
+
+          // Add document routes with payload
+          for (const doc of category.documents || []) {
+            routes.push({
+              route: `/docs/${doc.urlPath}`,
+              payload: {
+                document: doc,
+                category: category,
+                docsData: docsData  // Include full data for navigation
+              }
+            });
+          }
+
+          // Recursively process subcategories
+          if (category.subcategories && category.subcategories.length > 0) {
+            extractRoutes(category.subcategories);
+          }
+        }
+      }
+
+      extractRoutes(docsData.categories);
+
+      console.log(`📄 Generating ${routes.length} documentation routes with payloads`);
+      return routes;
+    }
   },
   /*
    ** Headers of the page
@@ -46,7 +101,10 @@ export default {
    ** Plugins to load before mounting the App
    ** https://nuxtjs.org/guide/plugins
    */
-  plugins: ["@/plugins/eva-icons", "@/plugins/google-analytics"],
+  plugins: [
+    { src: "@/plugins/eva-icons", mode: "client" },  // Client-side only to avoid SSR window errors
+    "@/plugins/google-analytics"
+  ],
   /*
    ** Auto import components
    ** See https://nuxtjs.org/api/configuration-components

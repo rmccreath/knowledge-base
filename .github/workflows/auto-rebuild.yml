@@ -1,0 +1,101 @@
+name: Auto Rebuild on Docs Update
+
+# Trigger when technical-docs repository dispatches an event
+on:
+  repository_dispatch:
+    types: [docs-updated]
+  workflow_dispatch:  # Allow manual triggering
+
+jobs:
+  rebuild:
+    name: Rebuild Knowledge Base
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.client_payload.ref || 'main' }}
+
+      # Step 2: Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # Step 3: Install dependencies
+      - name: Install dependencies
+        run: npm ci
+
+      # Step 4: Fetch latest docs.json from technical-docs
+      - name: Fetch latest docs.json
+        run: |
+          echo "📥 Fetching latest docs.json from technical-docs repository..."
+          curl -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+               -H "Accept: application/vnd.github.v3.raw" \
+               -o static/docs.json \
+               https://api.github.com/repos/Public-Health-Scotland/technical-docs/contents/dist/docs.json?ref=main
+
+          echo "✅ docs.json fetched successfully"
+          ls -lh static/docs.json
+
+      # Step 5: Build/Generate static site
+      - name: Generate static site
+        run: npm run generate
+
+      # Step 6: Deploy (if configured)
+      # This step depends on your deployment strategy
+      # Options include:
+      # - GitHub Pages (gh-pages branch)
+      # - Netlify
+      # - Vercel
+      # - Azure Static Web Apps
+      # Uncomment and configure based on your needs
+
+      # Example: Deploy to GitHub Pages
+      # - name: Deploy to GitHub Pages
+      #   uses: peaceiris/actions-gh-pages@v3
+      #   with:
+      #     github_token: ${{ secrets.GITHUB_TOKEN }}
+      #     publish_dir: ./docs
+      #     publish_branch: gh-pages
+
+      # Step 7: Generate summary
+      - name: Generate rebuild summary
+        if: always()
+        run: |
+          echo "## 🔄 Knowledge Base Rebuild Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Rebuild Status:** ✅ Complete" >> $GITHUB_STEP_SUMMARY
+          echo "**Trigger:** Documentation update from technical-docs" >> $GITHUB_STEP_SUMMARY
+
+          if [ -n "${{ github.event.client_payload.sha }}" ]; then
+            echo "**technical-docs SHA:** ${{ github.event.client_payload.sha }}" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          if [ -f static/docs.json ]; then
+            FILE_SIZE=$(du -h static/docs.json | cut -f1)
+            echo "**docs.json Size:** $FILE_SIZE" >> $GITHUB_STEP_SUMMARY
+
+            # Extract metadata from JSON
+            if command -v jq &> /dev/null; then
+              TOTAL_DOCS=$(jq '.metadata.totalDocuments' static/docs.json)
+              TOTAL_CATS=$(jq '.metadata.totalCategories' static/docs.json)
+              BUILD_DATE=$(jq -r '.buildDate' static/docs.json)
+
+              echo "" >> $GITHUB_STEP_SUMMARY
+              echo "### 📚 Documentation Content" >> $GITHUB_STEP_SUMMARY
+              echo "" >> $GITHUB_STEP_SUMMARY
+              echo "- **Total Categories:** $TOTAL_CATS" >> $GITHUB_STEP_SUMMARY
+              echo "- **Total Documents:** $TOTAL_DOCS" >> $GITHUB_STEP_SUMMARY
+              echo "- **Docs Build Date:** $BUILD_DATE" >> $GITHUB_STEP_SUMMARY
+            fi
+          fi
+
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "---" >> $GITHUB_STEP_SUMMARY
+          echo "*Knowledge base automatically rebuilt with latest documentation.*" >> $GITHUB_STEP_SUMMARY
