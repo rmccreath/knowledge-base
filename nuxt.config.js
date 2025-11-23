@@ -96,13 +96,16 @@ export default {
   /*
    ** Global CSS
    */
-  css: [],
+  css: [
+    '@/assets/css/code-blocks.css'
+  ],
   /*
    ** Plugins to load before mounting the App
    ** https://nuxtjs.org/guide/plugins
    */
   plugins: [
     { src: "@/plugins/eva-icons", mode: "client" },  // Client-side only to avoid SSR window errors
+    { src: "@/plugins/prism.client.js", mode: "client" },  // Prism syntax highlighting (client-side only)
     "@/plugins/google-analytics"
   ],
   /*

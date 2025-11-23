@@ -1,7 +1,80 @@
 <template>
   <div class="doc-content-wrapper">
     <div class="doc-content">
-      <vue-markdown :source="source" toc></vue-markdown>
+      <!-- Breadcrumb Navigation -->
+      <DocBreadcrumbs
+        v-if="docsData && docsData.categories"
+        :document="document"
+        :categories="docsData.categories"
+      />
+
+      <!-- 404 Error Page -->
+      <div v-if="notFound" class="error-404">
+        <div class="error-icon">
+          <eva-icon name="alert-circle-outline" fill="#bd27b9" width="64" height="64"></eva-icon>
+        </div>
+        <h1 class="error-title">Document Not Found</h1>
+        <p class="error-message">
+          The document you're looking for doesn't exist or may have been moved.
+        </p>
+        <p class="attempted-path">
+          <strong>Attempted path:</strong> <code>{{ attemptedPath }}</code>
+        </p>
+
+        <!-- Suggestions -->
+        <div v-if="similarDocuments.length > 0" class="suggestions">
+          <h3 class="suggestions-title">
+            <eva-icon name="bulb-outline" fill="#bd27b9" class="mr-2"></eva-icon>
+            Did you mean?
+          </h3>
+          <div class="suggestions-list">
+            <b-card
+              v-for="doc in similarDocuments"
+              :key="doc.urlPath"
+              class="suggestion-card"
+              @click="$router.push(`/docs/${doc.urlPath}`)"
+            >
+              <div class="suggestion-content">
+                <div class="suggestion-header">
+                  <h5 class="suggestion-title">{{ doc.title }}</h5>
+                  <b-badge variant="info" class="similarity-badge">{{ doc.score }}% match</b-badge>
+                </div>
+                <p v-if="doc.description" class="suggestion-description">{{ doc.description }}</p>
+                <div class="suggestion-meta">
+                  <b-badge variant="secondary" pill>{{ doc.type }}</b-badge>
+                  <span class="suggestion-path">{{ doc.urlPath }}</span>
+                </div>
+              </div>
+            </b-card>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="quick-links">
+          <h3 class="quick-links-title">Quick Links</h3>
+          <b-button-group>
+            <b-button variant="outline-primary" @click="$router.push('/docs')">
+              <eva-icon name="home-outline" class="mr-1"></eva-icon>
+              Documentation Home
+            </b-button>
+            <b-button variant="outline-secondary" @click="$router.push('/')">
+              <eva-icon name="arrow-back-outline" class="mr-1"></eva-icon>
+              Back to Home
+            </b-button>
+            <b-button
+              variant="outline-secondary"
+              :href="`https://github.com/Public-Health-Scotland/technical-docs/issues/new?title=Broken Link: ${encodeURIComponent(attemptedPath)}&labels=documentation`"
+              target="_blank"
+            >
+              <eva-icon name="alert-circle-outline" class="mr-1"></eva-icon>
+              Report Broken Link
+            </b-button>
+          </b-button-group>
+        </div>
+      </div>
+
+      <!-- Normal Document Content -->
+      <vue-markdown v-else :source="source" toc></vue-markdown>
     </div>
 
     <!-- Floating Table of Contents -->
@@ -78,6 +151,7 @@
 
 <script>
 import VueMarkdown from "vue-markdown";
+import Fuse from "fuse.js";
 
 // Helper functions (extracted outside component for SSR compatibility)
 function findDocument(categories, segments) {
@@ -270,9 +344,12 @@ export default {
         };
       } else {
         return {
-          source: `# Not Found\n\nThe requested document could not be found.\n\nPath: ${pathMatch}`,
+          source: '',
+          document: null,
           docsData,
           loading: false,
+          notFound: true,
+          attemptedPath: pathMatch
         };
       }
     } catch (error) {
@@ -291,6 +368,8 @@ export default {
       document: null,
       docsData: null,
       loading: true,
+      notFound: false,
+      attemptedPath: ''
     };
   },
 
@@ -391,6 +470,67 @@ export default {
           return { ...link, url: processedUrl };
         });
     },
+
+    similarDocuments() {
+      if (!this.notFound || !this.attemptedPath || !this.docsData) {
+        return [];
+      }
+
+      // Build a searchable list of all documents
+      const allDocs = [];
+      const processCategories = (categories) => {
+        categories.forEach(category => {
+          // Add category README
+          if (category.readme) {
+            allDocs.push({
+              title: category.name,
+              slug: category.slug,
+              urlPath: category.slug,
+              description: category.description || '',
+              type: 'category'
+            });
+          }
+
+          // Add documents
+          if (category.documents) {
+            category.documents.forEach(doc => {
+              allDocs.push({
+                title: doc.title,
+                slug: doc.slug,
+                urlPath: doc.urlPath,
+                description: doc.description || '',
+                type: 'document'
+              });
+            });
+          }
+
+          // Process subcategories
+          if (category.subcategories) {
+            processCategories(category.subcategories);
+          }
+        });
+      };
+
+      processCategories(this.docsData.categories);
+
+      // Use Fuse.js for fuzzy searching
+      const fuse = new Fuse(allDocs, {
+        keys: [
+          { name: 'title', weight: 0.4 },
+          { name: 'slug', weight: 0.3 },
+          { name: 'urlPath', weight: 0.2 },
+          { name: 'description', weight: 0.1 }
+        ],
+        threshold: 0.5,
+        includeScore: true
+      });
+
+      const results = fuse.search(this.attemptedPath);
+      return results.slice(0, 5).map(result => ({
+        ...result.item,
+        score: Math.round((1 - result.score) * 100)
+      }));
+    },
   },
 
   methods: {
@@ -413,6 +553,18 @@ export default {
         window.history.replaceState(null, '', url.toString());
       }
     },
+
+    enhanceCodeBlocks() {
+      // Only run on client side
+      if (process.client && this.$enhanceCodeBlocks) {
+        this.$nextTick(() => {
+          const docContent = this.$el.querySelector('.doc-content');
+          if (docContent) {
+            this.$enhanceCodeBlocks(docContent);
+          }
+        });
+      }
+    },
   },
 
   mounted() {
@@ -420,6 +572,14 @@ export default {
     if (!this.$route.hash) {
       window.scrollTo({ top: 0 });
     }
+
+    // Enhance code blocks with syntax highlighting and copy buttons
+    this.enhanceCodeBlocks();
+  },
+
+  updated() {
+    // Re-enhance code blocks when content updates
+    this.enhanceCodeBlocks();
   },
 };
 </script>
@@ -603,5 +763,171 @@ export default {
 .related-doc-link svg {
   flex-shrink: 0;
   margin-top: 0.125rem;
+}
+
+/* 404 Error Page Styling */
+.error-404 {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.error-icon {
+  margin-bottom: 1.5rem;
+}
+
+.error-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 1rem;
+}
+
+.error-message {
+  font-size: 1.125rem;
+  color: #6c757d;
+  margin-bottom: 1rem;
+}
+
+.attempted-path {
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+}
+
+.attempted-path code {
+  background: #e9ecef;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  color: #d73a49;
+  font-family: 'SFMono-Regular', 'Consolas', monospace;
+}
+
+.suggestions {
+  margin: 2rem 0;
+  text-align: left;
+}
+
+.suggestions-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.suggestion-card {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid #e9ecef;
+}
+
+.suggestion-card:hover {
+  border-color: #bd27b9;
+  box-shadow: 0 4px 12px rgba(189, 39, 185, 0.15);
+  transform: translateY(-2px);
+}
+
+.suggestion-content {
+  text-align: left;
+}
+
+.suggestion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.suggestion-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #212529;
+  margin: 0;
+  flex: 1;
+}
+
+.similarity-badge {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.suggestion-description {
+  font-size: 0.875rem;
+  color: #6c757d;
+  margin-bottom: 0.75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.suggestion-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.suggestion-path {
+  font-size: 0.75rem;
+  color: #adb5bd;
+  font-family: 'SFMono-Regular', 'Consolas', monospace;
+}
+
+.quick-links {
+  margin-top: 2rem;
+}
+
+.quick-links-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 1rem;
+}
+
+.quick-links .btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.quick-links .btn {
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .error-404 {
+    padding: 2rem 1rem;
+  }
+
+  .error-title {
+    font-size: 1.5rem;
+  }
+
+  .error-message {
+    font-size: 1rem;
+  }
+
+  .quick-links .btn-group {
+    flex-direction: column;
+  }
+
+  .quick-links .btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 </style>

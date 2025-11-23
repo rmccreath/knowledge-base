@@ -18,12 +18,18 @@
             <b-col md="1"> </b-col>
 
             <b-col md="4">
-              <b-form-input
-                class="search mt-2"
-                type="search"
-                v-model="search"
-                placeholder="Search"
-              />
+              <div class="search-wrapper mt-2">
+                <b-form-input
+                  class="search"
+                  type="search"
+                  v-model="search"
+                  placeholder="Search (⌘K)"
+                  @focus="openSearchModal"
+                />
+                <span class="search-hint" @click="openSearchModal">
+                  <kbd>⌘K</kbd>
+                </span>
+              </div>
             </b-col>
           </b-row>
         </b-card>
@@ -33,12 +39,12 @@
     <b-row class="d-flex" align-h="end">
       <b-col cols="12" md="7" lg="6" xl="5">
         <b-list-group
-          v-if="searchResults.length"
+          v-if="searchResults.length && !showSearchModal"
           class="search-results flex-fill"
           style="position: absolute; background-color: white; z-index: 500"
         >
           <b-list-group-item
-            v-for="r in searchResults"
+            v-for="r in searchResults.slice(0, 5)"
             :key="r.id"
             :to="'/knowledge-base/docs/' + r.urlPath"
             @click="search = ''"
@@ -54,9 +60,24 @@
               </NuxtLink>
             </div>
           </b-list-group-item>
+          <b-list-group-item
+            v-if="searchResults.length > 5"
+            class="view-all-item"
+            @click="openSearchModal"
+          >
+            <div class="text-center text-primary">
+              <strong>View all {{ searchResults.length }} results</strong>
+            </div>
+          </b-list-group-item>
         </b-list-group>
       </b-col>
     </b-row>
+
+    <!-- Enhanced Search Modal -->
+    <SearchModal
+      :docs-data="docsData"
+      :show.sync="showSearchModal"
+    />
 
     <b-row>
       <b-col cols="12" md="4" lg="3">
@@ -232,6 +253,7 @@ export default {
       loadingNav: true,
       search: "",
       currentDocument: null,
+      showSearchModal: false,
     };
   },
 
@@ -332,6 +354,19 @@ export default {
       }
 
       this.currentDocument = null;
+    },
+
+    openSearchModal() {
+      this.showSearchModal = true;
+      this.search = ''; // Clear the inline search when opening modal
+    },
+
+    handleKeyboardShortcut(event) {
+      // Cmd+K (Mac) or Ctrl+K (Windows/Linux)
+      if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+        event.preventDefault();
+        this.showSearchModal = !this.showSearchModal;
+      }
     },
   },
 
@@ -446,6 +481,14 @@ export default {
 
     // Find current document for GitHub button
     this.findCurrentDocument();
+
+    // Add keyboard shortcut listener
+    window.addEventListener('keydown', this.handleKeyboardShortcut);
+  },
+
+  beforeDestroy() {
+    // Remove keyboard shortcut listener
+    window.removeEventListener('keydown', this.handleKeyboardShortcut);
   },
 };
 </script>
@@ -570,5 +613,48 @@ a li {
 
 .subcategory-item {
   font-style: italic;
+}
+
+/* Search Wrapper Styling */
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-hint {
+  position: absolute;
+  right: 10px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.search-hint kbd {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-family: 'SFMono-Regular', 'Consolas', monospace;
+  color: #6c757d;
+  background: #f8f9fa;
+  border: 1px solid #cbd2d9;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.search-hint:hover kbd {
+  background: #e9ecef;
+  border-color: #bd27b9;
+  color: #bd27b9;
+}
+
+.view-all-item {
+  cursor: pointer;
+  background: #f8f9fa;
+  border-top: 2px solid #e9ecef;
+}
+
+.view-all-item:hover {
+  background: #e9ecef;
 }
 </style>

@@ -1,5 +1,12 @@
 <template>
   <div class="docs-home">
+    <!-- Breadcrumb Navigation -->
+    <DocBreadcrumbs
+      v-if="docsData && docsData.categories"
+      :document="null"
+      :categories="docsData.categories"
+    />
+
     <!-- Hero Section -->
     <b-card class="hero-section mb-4">
       <b-row align-v="center">
