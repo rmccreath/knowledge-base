@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="app-container">
 
         <!-- <head>
           <script src="https://cdn.lordicon.com/libs/frhvbuzj/lord-icon-2.0.2.js"></script>
@@ -38,7 +38,7 @@
                   <NuxtLink to="/develop" tag="b-nav-item">Develop</NuxtLink>
                   <NuxtLink to="/docs" tag="b-nav-item">Documentation</NuxtLink>
                   <NuxtLink to="/social" tag="b-nav-item">Social</NuxtLink>
-                  
+
                   <b-nav-item v-b-modal.help-modal><eva-icon name="question-mark-circle-outline" fill="#fff"></eva-icon></b-nav-item>
                   <b-modal id="help-modal" size="lg" title="Help">
 
@@ -56,9 +56,9 @@
         <Nuxt />
       </div>
 
-      <div class="container my-3 d-flex justify-content-between align-items-center">
-        <div>
-          <footer>
+      <footer class="footer-container">
+        <div class="container my-3 d-flex justify-content-between align-items-center">
+          <div>
             <b-nav>
               <b-nav-item v-b-modal.accessibility-modal>Accessibility</b-nav-item>
               <b-nav-item v-b-modal.attribution-modal>Attributions</b-nav-item>
@@ -67,12 +67,12 @@
               <b-nav-item href="https://www.publichealthscotland.scot/our-privacy-notice/organisational-background/" target="_blank">Privacy notice</b-nav-item>
               <b-nav-item disabled>© Public Health Scotland</b-nav-item>
             </b-nav>
-          </footer>
+          </div>
+          <div class="">
+            <b-button v-b-modal.feedback-modal class="feedback-button" pill><eva-icon name="message-square-outline" fill="#fff"></eva-icon></b-button>
+          </div>
         </div>
-        <div class="">
-          <b-button v-b-modal.feedback-modal class="feedback-button" pill><eva-icon name="message-square-outline" fill="#fff"></eva-icon></b-button>
-        </div>
-      </div>
+      </footer>
 
       <b-modal id="accessibility-modal" size="lg" scrollable title="Accessibility">
         <h5>Accessible Content</h5>
@@ -133,12 +133,27 @@ html {
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
-  position: relative;
-  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 .body {
-  margin-bottom: 100px;
+  flex: 1 0 auto;
+  margin-bottom: 2rem;
+}
+
+.footer-container {
+  flex-shrink: 0;
+  margin-top: auto;
 }
 
 *,
