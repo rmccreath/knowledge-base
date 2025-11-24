@@ -1,0 +1,133 @@
+// =============================================================================
+// LIGHT THEME
+// =============================================================================
+// Light theme color overrides (default theme)
+// This is the default appearance defined in _base.scss
+
+@import '../tokens/index';
+
+// Light theme is the default (defined in _base.scss)
+// This file exists for explicit light theme declaration
+// and future light theme customizations
+
+[data-theme="light"] {
+  // Brand colors (same as base)
+  --color-primary: #{$color-primary};
+  --color-primary-light: #{$color-primary-light};
+  --color-primary-dark: #{$color-primary-dark};
+
+  --color-accent: #{$color-accent};
+  --color-accent-light: #{$color-accent-light};
+  --color-accent-dark: #{$color-accent-dark};
+
+  --color-secondary: #{$color-secondary};
+  --color-secondary-light: #{$color-secondary-light};
+  --color-secondary-dark: #{$color-secondary-dark};
+
+  // Semantic colors
+  --color-success: #{$color-success};
+  --color-info: #{$color-info};
+  --color-warning: #{$color-warning};
+  --color-error: #{$color-error};
+
+  // Neutral colors (light theme)
+  --color-background: #{$color-white};
+  --color-surface: #{$color-gray-50};
+  --color-surface-elevated: #{$color-white};
+
+  --color-text-primary: #{$color-gray-900};
+  --color-text-secondary: #{$color-gray-700};
+  --color-text-tertiary: #{$color-gray-600};
+  --color-text-disabled: #{$color-gray-400};
+  --color-text-inverse: #{$color-white};
+
+  --color-border-light: #{$color-border-light};
+  --color-border-medium: #{$color-border-medium};
+  --color-border-dark: #{$color-border-dark};
+
+  --color-divider: #{$color-gray-200};
+
+  // Interactive colors
+  --color-link: #{$color-link};
+  --color-link-hover: #{$color-link-hover};
+  --color-link-visited: #{$color-link-visited};
+
+  --color-focus: #{$color-focus};
+  --color-focus-ring: #{$color-focus-ring};
+
+  // Component colors
+
+  // Buttons
+  --color-button-primary-bg: var(--color-primary);
+  --color-button-primary-text: #{$color-white};
+  --color-button-primary-hover: var(--color-primary-dark);
+
+  --color-button-secondary-bg: var(--color-secondary);
+  --color-button-secondary-text: #{$color-white};
+  --color-button-secondary-hover: var(--color-secondary-dark);
+
+  // Cards
+  --color-card-bg: #{$color-white};
+  --color-card-border: var(--color-border-light);
+
+  // Navigation
+  --color-nav-bg: var(--color-primary);
+  --color-nav-text: #{$color-white};
+  --color-nav-text-hover: #{$color-gray-100};
+  --color-nav-active: var(--color-accent);
+
+  // Header
+  --color-header-bg: #{$color-white};
+  --color-header-text: var(--color-text-primary);
+  --color-header-border: var(--color-border-light);
+
+  // Footer
+  --color-footer-bg: #{$color-gray-50};
+  --color-footer-text: var(--color-text-secondary);
+  --color-footer-border: var(--color-border-light);
+
+  // Code blocks
+  --color-code-bg: #{$color-code-background};
+  --color-code-border: #{$color-code-border};
+  --color-code-text: #{$color-code-text};
+  --color-code-comment: #{$color-code-comment};
+  --color-code-keyword: #{$color-code-keyword};
+  --color-code-string: #{$color-code-string};
+  --color-code-function: #{$color-code-function};
+  --color-code-number: #{$color-code-number};
+
+  // Modals
+  --color-modal-bg: #{$color-white};
+  --color-modal-overlay: #{$color-overlay-dark};
+  --color-modal-border: var(--color-border-light);
+
+  // Forms
+  --color-input-bg: #{$color-white};
+  --color-input-border: var(--color-border-medium);
+  --color-input-border-focus: var(--color-primary);
+  --color-input-text: var(--color-text-primary);
+  --color-input-placeholder: var(--color-text-tertiary);
+  --color-input-disabled-bg: #{$color-gray-100};
+
+  // Badges
+  --color-badge-bg: var(--color-primary);
+  --color-badge-text: #{$color-white};
+
+  // Tooltips
+  --color-tooltip-bg: #{$color-gray-900};
+  --color-tooltip-text: #{$color-white};
+
+  // Breadcrumbs
+  --color-breadcrumb-bg: #{$color-gray-50};
+  --color-breadcrumb-text: var(--color-text-secondary);
+  --color-breadcrumb-text-hover: var(--color-accent);
+  --color-breadcrumb-separator: #{$color-gray-300};
+
+  // Shadows (light theme uses standard shadows)
+  --shadow-sm: #{$shadow-sm};
+  --shadow-base: #{$shadow-base};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+  --shadow-xl: #{$shadow-xl};
+  --shadow-focus: #{$shadow-focus};
+}

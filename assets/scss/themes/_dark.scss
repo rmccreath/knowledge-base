@@ -1,0 +1,162 @@
+// =============================================================================
+// DARK THEME
+// =============================================================================
+// Dark theme color overrides with enhanced colors and contrast
+// Optimized for low-light viewing and reduced eye strain
+
+@import '../tokens/index';
+
+[data-theme="dark"] {
+  // Brand colors (adjusted for dark backgrounds - higher luminance)
+  --color-primary: #{$color-dark-primary};
+  --color-primary-light: #9d96e5;
+  --color-primary-dark: #5f56a5;
+
+  --color-accent: #{$color-dark-accent};
+  --color-accent-light: #fd87f9;
+  --color-accent-dark: #dd47d9;
+
+  --color-secondary: #{$color-dark-secondary};
+  --color-secondary-light: #d0fa87;
+  --color-secondary-dark: #a0da47;
+
+  // Semantic colors (slightly brighter for dark backgrounds)
+  --color-success: #3ecf5e;
+  --color-info: #2ebcd8;
+  --color-warning: #ffdb47;
+  --color-error: #ff5565;
+
+  // Neutral colors (inverted scale for dark theme)
+  --color-background: #{$color-dark-gray-50};
+  --color-surface: #{$color-dark-gray-100};
+  --color-surface-elevated: #{$color-dark-gray-200};
+
+  --color-text-primary: #{$color-dark-gray-900};
+  --color-text-secondary: #{$color-dark-gray-700};
+  --color-text-tertiary: #{$color-dark-gray-600};
+  --color-text-disabled: #{$color-dark-gray-400};
+  --color-text-inverse: #{$color-gray-900};
+
+  --color-border-light: #{$color-dark-gray-200};
+  --color-border-medium: #{$color-dark-gray-300};
+  --color-border-dark: #{$color-dark-gray-400};
+
+  --color-divider: #{$color-dark-gray-200};
+
+  // Interactive colors (adjusted for dark theme)
+  --color-link: #{$color-dark-link};
+  --color-link-hover: #{$color-dark-link-hover};
+  --color-link-visited: #{$color-dark-link-visited};
+
+  --color-focus: var(--color-accent);
+  --color-focus-ring: rgba(237, 103, 233, 0.4);
+
+  // Component colors
+
+  // Buttons
+  --color-button-primary-bg: var(--color-primary);
+  --color-button-primary-text: #{$color-white};
+  --color-button-primary-hover: var(--color-primary-light);
+
+  --color-button-secondary-bg: var(--color-secondary);
+  --color-button-secondary-text: #{$color-gray-900};
+  --color-button-secondary-hover: var(--color-secondary-light);
+
+  // Cards
+  --color-card-bg: var(--color-surface);
+  --color-card-border: var(--color-border-light);
+
+  // Navigation
+  --color-nav-bg: #{$color-dark-gray-100};
+  --color-nav-text: var(--color-text-primary);
+  --color-nav-text-hover: var(--color-accent-light);
+  --color-nav-active: var(--color-accent);
+
+  // Header
+  --color-header-bg: var(--color-surface);
+  --color-header-text: var(--color-text-primary);
+  --color-header-border: var(--color-border-light);
+
+  // Footer
+  --color-footer-bg: var(--color-surface);
+  --color-footer-text: var(--color-text-secondary);
+  --color-footer-border: var(--color-border-light);
+
+  // Code blocks (dark syntax highlighting)
+  --color-code-bg: #{$color-code-dark-background};
+  --color-code-border: #{$color-code-dark-border};
+  --color-code-text: #{$color-code-dark-text};
+  --color-code-comment: #{$color-code-dark-comment};
+  --color-code-keyword: #{$color-code-dark-keyword};
+  --color-code-string: #{$color-code-dark-string};
+  --color-code-function: #{$color-code-dark-function};
+  --color-code-number: #{$color-code-dark-number};
+
+  // Modals
+  --color-modal-bg: var(--color-surface-elevated);
+  --color-modal-overlay: rgba(0, 0, 0, 0.9);
+  --color-modal-border: var(--color-border-medium);
+
+  // Forms
+  --color-input-bg: var(--color-surface-elevated);
+  --color-input-border: var(--color-border-medium);
+  --color-input-border-focus: var(--color-primary);
+  --color-input-text: var(--color-text-primary);
+  --color-input-placeholder: var(--color-text-tertiary);
+  --color-input-disabled-bg: #{$color-dark-gray-200};
+
+  // Badges
+  --color-badge-bg: var(--color-primary);
+  --color-badge-text: #{$color-white};
+
+  // Tooltips
+  --color-tooltip-bg: #{$color-dark-gray-800};
+  --color-tooltip-text: #{$color-gray-900};
+
+  // Breadcrumbs
+  --color-breadcrumb-bg: var(--color-surface);
+  --color-breadcrumb-text: var(--color-text-secondary);
+  --color-breadcrumb-text-hover: var(--color-accent);
+  --color-breadcrumb-separator: var(--color-border-medium);
+
+  // Shadows (enhanced for dark theme)
+  --shadow-sm: #{$shadow-dark-sm};
+  --shadow-base: #{$shadow-dark-base};
+  --shadow-md: #{$shadow-dark-md};
+  --shadow-lg: #{$shadow-dark-lg};
+  --shadow-xl: #{$shadow-dark-xl};
+  --shadow-focus: 0 0 0 3px rgba(237, 103, 233, 0.4);
+}
+
+// Dark theme specific adjustments
+[data-theme="dark"] {
+  // Image adjustments for dark theme
+  img {
+    opacity: 0.9;
+  }
+
+  // Selection color
+  ::selection {
+    background-color: rgba(125, 118, 197, 0.4);
+    color: var(--color-text-primary);
+  }
+
+  // Scrollbar styling
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-dark);
+    border-radius: $border-radius-base;
+
+    &:hover {
+      background: var(--color-text-tertiary);
+    }
+  }
+}

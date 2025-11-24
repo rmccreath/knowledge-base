@@ -1,0 +1,115 @@
+// =============================================================================
+// SHADOW TOKENS
+// =============================================================================
+// Design tokens for box shadows and elevation
+// Provides consistent depth and visual hierarchy
+
+// -----------------------------------------------------------------------------
+// Shadow Levels
+// -----------------------------------------------------------------------------
+// Progressive elevation system (inspired by Material Design)
+$shadow-none: none;
+
+$shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+$shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1),
+            0 1px 2px 0 rgba(0, 0, 0, 0.06);
+
+$shadow-base: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+              0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+$shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+            0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+$shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+            0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+$shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+$shadow-2xl: 0 35px 60px -15px rgba(0, 0, 0, 0.3);
+
+// -----------------------------------------------------------------------------
+// Semantic Shadows
+// -----------------------------------------------------------------------------
+// Component-specific shadow values
+$shadow-card: $shadow-sm;
+$shadow-card-hover: $shadow-md;
+$shadow-dropdown: $shadow-lg;
+$shadow-modal: $shadow-2xl;
+$shadow-popover: $shadow-lg;
+$shadow-tooltip: $shadow-base;
+
+// -----------------------------------------------------------------------------
+// Focus Shadows
+// -----------------------------------------------------------------------------
+// Accessible focus indicators with colored rings
+$shadow-focus-primary: 0 0 0 3px rgba(63, 54, 133, 0.25); // $color-primary
+$shadow-focus-accent: 0 0 0 3px rgba(189, 39, 185, 0.25); // $color-accent
+$shadow-focus-error: 0 0 0 3px rgba(220, 53, 69, 0.25); // $color-error
+$shadow-focus-success: 0 0 0 3px rgba(40, 167, 69, 0.25); // $color-success
+
+// Default focus shadow (uses accent color)
+$shadow-focus: $shadow-focus-accent;
+
+// -----------------------------------------------------------------------------
+// Inner Shadows
+// -----------------------------------------------------------------------------
+// For inset effects and depth
+$shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+$shadow-inner-sm: inset 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-inner-lg: inset 0 4px 8px 0 rgba(0, 0, 0, 0.1);
+
+// -----------------------------------------------------------------------------
+// Outline Shadows
+// -----------------------------------------------------------------------------
+// For outline-style effects (alternative to borders)
+$shadow-outline: 0 0 0 3px rgba(66, 153, 225, 0.5);
+$shadow-outline-sm: 0 0 0 2px rgba(66, 153, 225, 0.5);
+$shadow-outline-lg: 0 0 0 4px rgba(66, 153, 225, 0.5);
+
+// -----------------------------------------------------------------------------
+// Dark Theme Shadows
+// -----------------------------------------------------------------------------
+// Enhanced shadows for dark backgrounds
+$shadow-dark-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.3),
+                 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+
+$shadow-dark-base: 0 4px 6px -1px rgba(0, 0, 0, 0.3),
+                   0 2px 4px -1px rgba(0, 0, 0, 0.2);
+
+$shadow-dark-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4),
+                 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+
+$shadow-dark-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5),
+                 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+
+$shadow-dark-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+
+// -----------------------------------------------------------------------------
+// Colored Shadows
+// -----------------------------------------------------------------------------
+// Subtle colored shadows for brand elements
+$shadow-primary: 0 4px 14px 0 rgba(63, 54, 133, 0.15);
+$shadow-accent: 0 4px 14px 0 rgba(189, 39, 185, 0.15);
+$shadow-secondary: 0 4px 14px 0 rgba(128, 186, 39, 0.15);
+
+// -----------------------------------------------------------------------------
+// Text Shadows
+// -----------------------------------------------------------------------------
+// For legibility on images and backgrounds
+$text-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+$text-shadow-base: 0 2px 4px rgba(0, 0, 0, 0.5);
+$text-shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.5);
+
+// For light text on dark backgrounds
+$text-shadow-light: 0 1px 2px rgba(255, 255, 255, 0.5);
+
+// -----------------------------------------------------------------------------
+// Glow Effects
+// -----------------------------------------------------------------------------
+// For hover states and highlights
+$shadow-glow-primary: 0 0 20px rgba(63, 54, 133, 0.4);
+$shadow-glow-accent: 0 0 20px rgba(189, 39, 185, 0.4);
+$shadow-glow-success: 0 0 20px rgba(40, 167, 69, 0.4);
+$shadow-glow-warning: 0 0 20px rgba(255, 193, 7, 0.4);
+$shadow-glow-error: 0 0 20px rgba(220, 53, 69, 0.4);

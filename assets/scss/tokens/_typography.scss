@@ -1,0 +1,197 @@
+// =============================================================================
+// TYPOGRAPHY TOKENS
+// =============================================================================
+// Design tokens for fonts, sizes, weights, and text styles
+// Using a 1.25 modular scale for font sizes
+
+// -----------------------------------------------------------------------------
+// Font Families
+// -----------------------------------------------------------------------------
+$font-family-sans: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-family-serif: Georgia, 'Times New Roman', Times, serif;
+$font-family-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Monaco, 'Courier New', monospace;
+
+// Default font family
+$font-family-base: $font-family-sans;
+
+// -----------------------------------------------------------------------------
+// Base Font Size
+// -----------------------------------------------------------------------------
+$font-size-base: 14px; // Root font size (current site standard)
+$font-size-base-rem: 1rem; // Equivalent in rem
+
+// -----------------------------------------------------------------------------
+// Font Size Scale (1.25 ratio)
+// -----------------------------------------------------------------------------
+// Modular scale for consistent typography sizing
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-md: 1.125rem; // 18px
+$font-size-lg: 1.25rem; // 20px
+$font-size-xl: 1.5rem; // 24px
+$font-size-2xl: 1.875rem; // 30px
+$font-size-3xl: 2.25rem; // 36px
+$font-size-4xl: 3rem; // 48px
+$font-size-5xl: 3.75rem; // 60px
+
+// -----------------------------------------------------------------------------
+// Heading Sizes
+// -----------------------------------------------------------------------------
+// Semantic heading sizes with mobile adjustments
+$font-size-h1: $font-size-3xl; // 36px
+$font-size-h1-mobile: $font-size-2xl; // 30px
+
+$font-size-h2: $font-size-2xl; // 30px
+$font-size-h2-mobile: $font-size-xl; // 24px
+
+$font-size-h3: $font-size-xl; // 24px
+$font-size-h3-mobile: $font-size-lg; // 20px
+
+$font-size-h4: $font-size-lg; // 20px
+$font-size-h4-mobile: $font-size-md; // 18px
+
+$font-size-h5: $font-size-md; // 18px
+$font-size-h5-mobile: $font-size-base; // 16px
+
+$font-size-h6: $font-size-base; // 16px
+$font-size-h6-mobile: $font-size-sm; // 14px
+
+// -----------------------------------------------------------------------------
+// Font Weights
+// -----------------------------------------------------------------------------
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+// Semantic weights
+$font-weight-base: $font-weight-normal;
+$font-weight-heading: $font-weight-bold;
+$font-weight-button: $font-weight-semibold;
+
+// -----------------------------------------------------------------------------
+// Line Heights
+// -----------------------------------------------------------------------------
+$line-height-tight: 1.25;
+$line-height-snug: 1.375;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.625;
+$line-height-loose: 2;
+
+// Semantic line heights
+$line-height-base: $line-height-normal; // Body text
+$line-height-heading: $line-height-tight; // Headings
+$line-height-code: $line-height-relaxed; // Code blocks
+
+// -----------------------------------------------------------------------------
+// Letter Spacing
+// -----------------------------------------------------------------------------
+$letter-spacing-tighter: -0.05em;
+$letter-spacing-tight: -0.025em;
+$letter-spacing-normal: 0;
+$letter-spacing-wide: 0.025em;
+$letter-spacing-wider: 0.05em;
+$letter-spacing-widest: 0.1em;
+
+// Semantic letter spacing
+$letter-spacing-heading: $letter-spacing-tight;
+$letter-spacing-uppercase: $letter-spacing-wide;
+
+// -----------------------------------------------------------------------------
+// Text Transforms
+// -----------------------------------------------------------------------------
+$text-transform-none: none;
+$text-transform-uppercase: uppercase;
+$text-transform-lowercase: lowercase;
+$text-transform-capitalize: capitalize;
+
+// -----------------------------------------------------------------------------
+// Text Decorations
+// -----------------------------------------------------------------------------
+$text-decoration-none: none;
+$text-decoration-underline: underline;
+$text-decoration-line-through: line-through;
+
+// -----------------------------------------------------------------------------
+// Link Styles
+// -----------------------------------------------------------------------------
+$link-decoration: $text-decoration-none;
+$link-decoration-hover: $text-decoration-underline;
+
+// -----------------------------------------------------------------------------
+// Paragraph Spacing
+// -----------------------------------------------------------------------------
+$paragraph-margin-bottom: 1rem;
+$paragraph-indent: 0;
+
+// -----------------------------------------------------------------------------
+// List Styles
+// -----------------------------------------------------------------------------
+$list-style-disc: disc;
+$list-style-circle: circle;
+$list-style-square: square;
+$list-style-decimal: decimal;
+$list-style-none: none;
+
+$list-indent: 1.5rem;
+$list-item-spacing: 0.5rem;
+
+// -----------------------------------------------------------------------------
+// Code Typography
+// -----------------------------------------------------------------------------
+$font-size-code: 0.875em; // 14px relative to parent
+$font-size-code-block: 0.875rem; // 14px absolute
+$font-weight-code: $font-weight-normal;
+
+// -----------------------------------------------------------------------------
+// Blockquote Styles
+// -----------------------------------------------------------------------------
+$blockquote-font-size: $font-size-lg;
+$blockquote-font-style: italic;
+$blockquote-border-width: 4px;
+
+// -----------------------------------------------------------------------------
+// Badge & Label Typography
+// -----------------------------------------------------------------------------
+$font-size-badge: $font-size-xs;
+$font-weight-badge: $font-weight-semibold;
+$letter-spacing-badge: $letter-spacing-wide;
+
+// -----------------------------------------------------------------------------
+// Button Typography
+// -----------------------------------------------------------------------------
+$font-size-button: $font-size-base;
+$font-size-button-sm: $font-size-sm;
+$font-size-button-lg: $font-size-lg;
+$font-weight-button: $font-weight-semibold;
+$letter-spacing-button: $letter-spacing-wide;
+
+// -----------------------------------------------------------------------------
+// Caption & Small Text
+// -----------------------------------------------------------------------------
+$font-size-caption: $font-size-xs;
+$font-size-small: $font-size-sm;
+$font-size-large: $font-size-lg;
+
+// -----------------------------------------------------------------------------
+// Word Spacing
+// -----------------------------------------------------------------------------
+$word-spacing-normal: 1px;
+$word-spacing-wide: 2px;
+
+// -----------------------------------------------------------------------------
+// Text Rendering
+// -----------------------------------------------------------------------------
+$text-rendering: optimizeLegibility;
+$font-smoothing-webkit: antialiased;
+$font-smoothing-moz: grayscale;
+
+// -----------------------------------------------------------------------------
+// Responsive Typography Breakpoints
+// -----------------------------------------------------------------------------
+$typography-breakpoint-mobile: 768px;
+$typography-breakpoint-tablet: 1024px;
+$typography-breakpoint-desktop: 1280px;

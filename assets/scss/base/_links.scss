@@ -1,0 +1,39 @@
+// =============================================================================
+// LINK BASE STYLES
+// =============================================================================
+// Base link styles using design tokens
+
+@import '../tokens/index';
+@import '../mixins/focus';
+
+a {
+  color: var(--color-link);
+  text-decoration: $link-decoration;
+  transition: $transition-link;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-link-hover);
+    text-decoration: $link-decoration-hover;
+  }
+
+  &:visited {
+    color: var(--color-link-visited);
+  }
+
+  &:active {
+    opacity: 0.8;
+  }
+
+  // Focus styles
+  @include link-focus;
+
+  // Disabled state
+  &[aria-disabled="true"],
+  &.disabled {
+    color: var(--color-text-disabled);
+    pointer-events: none;
+    cursor: not-allowed;
+    text-decoration: none;
+  }
+}

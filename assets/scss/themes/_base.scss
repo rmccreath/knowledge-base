@@ -1,0 +1,236 @@
+// =============================================================================
+// BASE THEME
+// =============================================================================
+// Defines all CSS custom properties used throughout the application
+// This file sets up the variable structure; specific values are set in theme files
+
+@import '../tokens/index';
+
+// =============================================================================
+// CSS Custom Properties (CSS Variables)
+// =============================================================================
+// These can be changed at runtime for theme switching
+
+:root {
+  // ---------------------------------------------------------------------------
+  // Brand Colors
+  // ---------------------------------------------------------------------------
+  --color-primary: #{$color-primary};
+  --color-primary-light: #{$color-primary-light};
+  --color-primary-dark: #{$color-primary-dark};
+
+  --color-accent: #{$color-accent};
+  --color-accent-light: #{$color-accent-light};
+  --color-accent-dark: #{$color-accent-dark};
+
+  --color-secondary: #{$color-secondary};
+  --color-secondary-light: #{$color-secondary-light};
+  --color-secondary-dark: #{$color-secondary-dark};
+
+  // ---------------------------------------------------------------------------
+  // Semantic Colors
+  // ---------------------------------------------------------------------------
+  --color-success: #{$color-success};
+  --color-info: #{$color-info};
+  --color-warning: #{$color-warning};
+  --color-error: #{$color-error};
+
+  // ---------------------------------------------------------------------------
+  // Neutral Colors
+  // ---------------------------------------------------------------------------
+  --color-background: #{$color-white};
+  --color-surface: #{$color-gray-50};
+  --color-surface-elevated: #{$color-white};
+
+  --color-text-primary: #{$color-gray-900};
+  --color-text-secondary: #{$color-gray-700};
+  --color-text-tertiary: #{$color-gray-600};
+  --color-text-disabled: #{$color-gray-400};
+  --color-text-inverse: #{$color-white};
+
+  --color-border-light: #{$color-border-light};
+  --color-border-medium: #{$color-border-medium};
+  --color-border-dark: #{$color-border-dark};
+
+  --color-divider: #{$color-gray-200};
+
+  // ---------------------------------------------------------------------------
+  // Interactive Colors
+  // ---------------------------------------------------------------------------
+  --color-link: #{$color-link};
+  --color-link-hover: #{$color-link-hover};
+  --color-link-visited: #{$color-link-visited};
+
+  --color-focus: #{$color-focus};
+  --color-focus-ring: #{$color-focus-ring};
+
+  // ---------------------------------------------------------------------------
+  // Component Colors
+  // ---------------------------------------------------------------------------
+
+  // Buttons
+  --color-button-primary-bg: var(--color-primary);
+  --color-button-primary-text: #{$color-white};
+  --color-button-primary-hover: var(--color-primary-dark);
+
+  --color-button-secondary-bg: var(--color-secondary);
+  --color-button-secondary-text: #{$color-white};
+  --color-button-secondary-hover: var(--color-secondary-dark);
+
+  // Cards
+  --color-card-bg: #{$color-white};
+  --color-card-border: var(--color-border-light);
+  --color-card-shadow: #{$shadow-card};
+
+  // Navigation
+  --color-nav-bg: var(--color-primary);
+  --color-nav-text: #{$color-white};
+  --color-nav-text-hover: #{$color-gray-100};
+  --color-nav-active: var(--color-accent);
+
+  // Header
+  --color-header-bg: #{$color-white};
+  --color-header-text: var(--color-text-primary);
+  --color-header-border: var(--color-border-light);
+
+  // Footer
+  --color-footer-bg: #{$color-gray-50};
+  --color-footer-text: var(--color-text-secondary);
+  --color-footer-border: var(--color-border-light);
+
+  // Code Blocks
+  --color-code-bg: #{$color-code-background};
+  --color-code-border: #{$color-code-border};
+  --color-code-text: #{$color-code-text};
+  --color-code-comment: #{$color-code-comment};
+  --color-code-keyword: #{$color-code-keyword};
+  --color-code-string: #{$color-code-string};
+  --color-code-function: #{$color-code-function};
+  --color-code-number: #{$color-code-number};
+
+  // Modals
+  --color-modal-bg: #{$color-white};
+  --color-modal-overlay: #{$color-overlay-dark};
+  --color-modal-border: var(--color-border-light);
+
+  // Forms
+  --color-input-bg: #{$color-white};
+  --color-input-border: var(--color-border-medium);
+  --color-input-border-focus: var(--color-primary);
+  --color-input-text: var(--color-text-primary);
+  --color-input-placeholder: var(--color-text-tertiary);
+  --color-input-disabled-bg: #{$color-gray-100};
+
+  // Badges
+  --color-badge-bg: var(--color-primary);
+  --color-badge-text: #{$color-white};
+
+  // Tooltips
+  --color-tooltip-bg: #{$color-gray-900};
+  --color-tooltip-text: #{$color-white};
+
+  // Breadcrumbs
+  --color-breadcrumb-bg: #{$color-gray-50};
+  --color-breadcrumb-text: var(--color-text-secondary);
+  --color-breadcrumb-text-hover: var(--color-accent);
+  --color-breadcrumb-separator: #{$color-gray-300};
+
+  // ---------------------------------------------------------------------------
+  // Shadows
+  // ---------------------------------------------------------------------------
+  --shadow-sm: #{$shadow-sm};
+  --shadow-base: #{$shadow-base};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+  --shadow-xl: #{$shadow-xl};
+  --shadow-focus: #{$shadow-focus};
+
+  // ---------------------------------------------------------------------------
+  // Spacing (CSS custom properties for dynamic spacing)
+  // ---------------------------------------------------------------------------
+  --spacing-unit: #{$spacing-unit};
+  --spacing-section: #{$spacing-section};
+  --spacing-component: #{$spacing-component};
+  --spacing-element: #{$spacing-element};
+
+  // ---------------------------------------------------------------------------
+  // Typography
+  // ---------------------------------------------------------------------------
+  --font-family-base: #{$font-family-base};
+  --font-family-mono: #{$font-family-mono};
+
+  --font-size-base: #{$font-size-base};
+  --font-size-sm: #{$font-size-sm};
+  --font-size-lg: #{$font-size-lg};
+  --font-size-xl: #{$font-size-xl};
+
+  --line-height-base: #{$line-height-base};
+  --line-height-heading: #{$line-height-heading};
+
+  // ---------------------------------------------------------------------------
+  // Borders
+  // ---------------------------------------------------------------------------
+  --border-radius-base: #{$border-radius-base};
+  --border-radius-md: #{$border-radius-md};
+  --border-radius-lg: #{$border-radius-lg};
+  --border-width-default: #{$border-width-default};
+
+  // ---------------------------------------------------------------------------
+  // Transitions
+  // ---------------------------------------------------------------------------
+  --duration-base: #{$duration-base};
+  --duration-fast: #{$duration-fast};
+  --duration-slow: #{$duration-slow};
+  --ease-default: #{$ease-default};
+}
+
+// =============================================================================
+// Base Styles
+// =============================================================================
+// Global styles that apply to all themes
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-family-base);
+  font-size: $font-size-base;
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: $text-rendering;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+}
+
+// Focus visible styles for accessibility
+*:focus-visible {
+  outline: $outline-width-focus $outline-style-default var(--color-focus);
+  outline-offset: $outline-offset-focus;
+}
+
+// Remove default focus outline for mouse users
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: $reduced-duration !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: $reduced-duration !important;
+  }
+}

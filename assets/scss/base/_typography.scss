@@ -1,0 +1,244 @@
+// =============================================================================
+// TYPOGRAPHY BASE STYLES
+// =============================================================================
+// Base typographic styles using design tokens
+
+@import '../tokens/index';
+@import '../mixins/breakpoints';
+
+// Headings
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $font-weight-heading;
+  line-height: $line-height-heading;
+  letter-spacing: $letter-spacing-heading;
+  color: var(--color-text-primary);
+  margin-bottom: $spacing-4;
+}
+
+h1 {
+  font-size: $font-size-h1;
+
+  @include mobile {
+    font-size: $font-size-h1-mobile;
+  }
+}
+
+h2 {
+  font-size: $font-size-h2;
+
+  @include mobile {
+    font-size: $font-size-h2-mobile;
+  }
+}
+
+h3 {
+  font-size: $font-size-h3;
+
+  @include mobile {
+    font-size: $font-size-h3-mobile;
+  }
+}
+
+h4 {
+  font-size: $font-size-h4;
+
+  @include mobile {
+    font-size: $font-size-h4-mobile;
+  }
+}
+
+h5 {
+  font-size: $font-size-h5;
+
+  @include mobile {
+    font-size: $font-size-h5-mobile;
+  }
+}
+
+h6 {
+  font-size: $font-size-h6;
+
+  @include mobile {
+    font-size: $font-size-h6-mobile;
+  }
+}
+
+// Paragraphs
+p {
+  margin-bottom: $paragraph-margin-bottom;
+  line-height: $line-height-base;
+  color: var(--color-text-primary);
+}
+
+// Strong and bold
+strong,
+b {
+  font-weight: $font-weight-bold;
+}
+
+// Emphasis
+em,
+i {
+  font-style: italic;
+}
+
+// Small text
+small {
+  font-size: $font-size-small;
+  color: var(--color-text-secondary);
+}
+
+// Mark/highlight
+mark {
+  background-color: #fff3cd;
+  color: #856404;
+  padding: 0.125rem 0.25rem;
+  border-radius: $border-radius-sm;
+}
+
+// Code
+code {
+  font-family: var(--font-family-mono);
+  font-size: $font-size-code;
+  color: var(--color-code-text);
+  background-color: var(--color-code-bg);
+  padding: 0.125rem 0.25rem;
+  border-radius: $border-radius-sm;
+  border: 1px solid var(--color-code-border);
+}
+
+pre {
+  font-family: var(--font-family-mono);
+  font-size: $font-size-code-block;
+  line-height: $line-height-code;
+  color: var(--color-code-text);
+  background-color: var(--color-code-bg);
+  padding: $spacing-code-padding;
+  margin: $spacing-code-margin 0;
+  border-radius: $border-radius-md;
+  border: 1px solid var(--color-code-border);
+  overflow-x: auto;
+
+  code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+  }
+}
+
+// Blockquotes
+blockquote {
+  padding-left: $spacing-4;
+  margin: $spacing-4 0;
+  border-left: $blockquote-border-width solid var(--color-primary);
+  font-size: $blockquote-font-size;
+  font-style: $blockquote-font-style;
+  color: var(--color-text-secondary);
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  cite {
+    display: block;
+    margin-top: $spacing-2;
+    font-size: $font-size-sm;
+    font-style: normal;
+    color: var(--color-text-tertiary);
+
+    &::before {
+      content: '— ';
+    }
+  }
+}
+
+// Lists
+ul,
+ol {
+  padding-left: $list-indent;
+  margin-bottom: $spacing-4;
+
+  li {
+    margin-bottom: $list-item-spacing;
+    line-height: $line-height-base;
+  }
+}
+
+ul {
+  list-style: $list-style-disc;
+}
+
+ol {
+  list-style: $list-style-decimal;
+}
+
+// Nested lists
+ul ul,
+ol ol,
+ul ol,
+ol ul {
+  margin-top: $list-item-spacing;
+  margin-bottom: 0;
+}
+
+// Definition lists
+dl {
+  margin-bottom: $spacing-4;
+}
+
+dt {
+  font-weight: $font-weight-semibold;
+  margin-top: $spacing-2;
+}
+
+dd {
+  margin-left: $spacing-4;
+  margin-bottom: $spacing-2;
+}
+
+// Abbreviations
+abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+  border-bottom: 1px dotted currentColor;
+}
+
+// Keyboard input
+kbd {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-medium);
+  border-radius: $border-radius-base;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+// Sample output
+samp {
+  font-family: var(--font-family-mono);
+  font-size: $font-size-code;
+}
+
+// Variables
+var {
+  font-family: var(--font-family-mono);
+  font-style: normal;
+}
+
+// Horizontal rule
+hr {
+  margin: $spacing-8 0;
+  border: 0;
+  border-top: $divider-width $divider-style var(--color-divider);
+}
+
+// Address
+address {
+  font-style: normal;
+  line-height: inherit;
+  margin-bottom: $spacing-4;
+}

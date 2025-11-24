@@ -1,0 +1,121 @@
+// =============================================================================
+// CARD MIXINS
+// =============================================================================
+// Reusable card styling patterns
+
+@import '../tokens/index';
+
+// -----------------------------------------------------------------------------
+// Base Card
+// -----------------------------------------------------------------------------
+@mixin card-base {
+  background-color: var(--color-card-bg);
+  border: $border-width-default solid var(--color-card-border);
+  border-radius: $border-radius-card;
+  box-shadow: var(--shadow-sm);
+  padding: $spacing-card-padding;
+  transition: $transition-card;
+}
+
+// -----------------------------------------------------------------------------
+// Card Variants
+// -----------------------------------------------------------------------------
+
+// Elevated card with shadow
+@mixin card-elevated {
+  @include card-base;
+  box-shadow: var(--shadow-md);
+
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+}
+
+// Flat card (no shadow)
+@mixin card-flat {
+  @include card-base;
+  box-shadow: none;
+}
+
+// Outlined card (emphasized border)
+@mixin card-outlined {
+  @include card-base;
+  border-width: $border-width-base;
+  box-shadow: none;
+}
+
+// -----------------------------------------------------------------------------
+// Interactive Card
+// -----------------------------------------------------------------------------
+@mixin card-interactive {
+  @include card-base;
+  cursor: pointer;
+  transition: $transition-card;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  @include focus-visible(var(--color-accent));
+}
+
+// -----------------------------------------------------------------------------
+// Card Sizes
+// -----------------------------------------------------------------------------
+@mixin card-sm {
+  padding: $spacing-card-padding-sm;
+  border-radius: $border-radius-base;
+}
+
+@mixin card-lg {
+  padding: $spacing-card-padding-lg;
+  border-radius: $border-radius-lg;
+}
+
+// -----------------------------------------------------------------------------
+// Card with Header
+// -----------------------------------------------------------------------------
+@mixin card-header {
+  padding: $spacing-4 $spacing-card-padding;
+  border-bottom: $border-width-default solid var(--color-divider);
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-lg;
+}
+
+@mixin card-body {
+  padding: $spacing-card-padding;
+}
+
+@mixin card-footer {
+  padding: $spacing-4 $spacing-card-padding;
+  border-top: $border-width-default solid var(--color-divider);
+  background-color: var(--color-surface);
+  border-radius: 0 0 $border-radius-card $border-radius-card;
+}
+
+// -----------------------------------------------------------------------------
+// Card Grid/List Layouts
+// -----------------------------------------------------------------------------
+@mixin card-grid($columns: 3, $gap: $spacing-grid-gap) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $spacing-grid-gap-mobile;
+  }
+}
+
+@mixin card-list($gap: $spacing-4) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}

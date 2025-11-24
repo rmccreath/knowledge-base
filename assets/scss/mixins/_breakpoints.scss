@@ -1,0 +1,153 @@
+// =============================================================================
+// BREAKPOINT MIXINS
+// =============================================================================
+// Responsive design mixins for consistent media queries
+
+@import '../tokens/index';
+
+// -----------------------------------------------------------------------------
+// Breakpoint Values
+// -----------------------------------------------------------------------------
+$breakpoint-xs: 0;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-xxl: 1536px;
+
+// -----------------------------------------------------------------------------
+// Media Query Mixins
+// -----------------------------------------------------------------------------
+
+// Mobile first (min-width)
+@mixin breakpoint-up($size) {
+  @if $size == xs {
+    @content;
+  } @else if $size == sm {
+    @media (min-width: $breakpoint-sm) {
+      @content;
+    }
+  } @else if $size == md {
+    @media (min-width: $breakpoint-md) {
+      @content;
+    }
+  } @else if $size == lg {
+    @media (min-width: $breakpoint-lg) {
+      @content;
+    }
+  } @else if $size == xl {
+    @media (min-width: $breakpoint-xl) {
+      @content;
+    }
+  } @else if $size == xxl {
+    @media (min-width: $breakpoint-xxl) {
+      @content;
+    }
+  } @else {
+    @media (min-width: $size) {
+      @content;
+    }
+  }
+}
+
+// Desktop first (max-width)
+@mixin breakpoint-down($size) {
+  @if $size == xs {
+    @media (max-width: #{$breakpoint-sm - 1px}) {
+      @content;
+    }
+  } @else if $size == sm {
+    @media (max-width: #{$breakpoint-md - 1px}) {
+      @content;
+    }
+  } @else if $size == md {
+    @media (max-width: #{$breakpoint-lg - 1px}) {
+      @content;
+    }
+  } @else if $size == lg {
+    @media (max-width: #{$breakpoint-xl - 1px}) {
+      @content;
+    }
+  } @else if $size == xl {
+    @media (max-width: #{$breakpoint-xxl - 1px}) {
+      @content;
+    }
+  } @else {
+    @media (max-width: #{$size - 1px}) {
+      @content;
+    }
+  }
+}
+
+// Between two breakpoints
+@mixin breakpoint-between($lower, $upper) {
+  @media (min-width: $lower) and (max-width: #{$upper - 1px}) {
+    @content;
+  }
+}
+
+// Only at specific breakpoint
+@mixin breakpoint-only($size) {
+  @if $size == xs {
+    @include breakpoint-between($breakpoint-xs, $breakpoint-sm) {
+      @content;
+    }
+  } @else if $size == sm {
+    @include breakpoint-between($breakpoint-sm, $breakpoint-md) {
+      @content;
+    }
+  } @else if $size == md {
+    @include breakpoint-between($breakpoint-md, $breakpoint-lg) {
+      @content;
+    }
+  } @else if $size == lg {
+    @include breakpoint-between($breakpoint-lg, $breakpoint-xl) {
+      @content;
+    }
+  } @else if $size == xl {
+    @include breakpoint-between($breakpoint-xl, $breakpoint-xxl) {
+      @content;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Convenience Aliases
+// -----------------------------------------------------------------------------
+
+// Common breakpoint aliases
+@mixin mobile {
+  @include breakpoint-down(md) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @include breakpoint-between($breakpoint-md, $breakpoint-lg) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @include breakpoint-up(lg) {
+    @content;
+  }
+}
+
+@mixin mobile-only {
+  @include breakpoint-down(sm) {
+    @content;
+  }
+}
+
+@mixin tablet-up {
+  @include breakpoint-up(md) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @include breakpoint-up(lg) {
+    @content;
+  }
+}

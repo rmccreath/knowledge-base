@@ -1,0 +1,155 @@
+// =============================================================================
+// SPACING TOKENS
+// =============================================================================
+// Design tokens for spacing, margins, padding, and layout
+// Based on 8px (0.5rem) base unit system
+
+// -----------------------------------------------------------------------------
+// Base Unit
+// -----------------------------------------------------------------------------
+$spacing-unit: 0.5rem; // 8px at default font size
+
+// -----------------------------------------------------------------------------
+// Spacing Scale
+// -----------------------------------------------------------------------------
+// Using multiples of the base unit for consistent spacing
+$spacing-0: 0;
+$spacing-1: calc($spacing-unit * 0.5); // 4px / 0.25rem
+$spacing-2: $spacing-unit; // 8px / 0.5rem
+$spacing-3: calc($spacing-unit * 1.5); // 12px / 0.75rem
+$spacing-4: calc($spacing-unit * 2); // 16px / 1rem
+$spacing-5: calc($spacing-unit * 2.5); // 20px / 1.25rem
+$spacing-6: calc($spacing-unit * 3); // 24px / 1.5rem
+$spacing-7: calc($spacing-unit * 3.5); // 28px / 1.75rem
+$spacing-8: calc($spacing-unit * 4); // 32px / 2rem
+$spacing-10: calc($spacing-unit * 5); // 40px / 2.5rem
+$spacing-12: calc($spacing-unit * 6); // 48px / 3rem
+$spacing-16: calc($spacing-unit * 8); // 64px / 4rem
+$spacing-20: calc($spacing-unit * 10); // 80px / 5rem
+$spacing-24: calc($spacing-unit * 12); // 96px / 6rem
+$spacing-32: calc($spacing-unit * 16); // 128px / 8rem
+
+// -----------------------------------------------------------------------------
+// Semantic Spacing
+// -----------------------------------------------------------------------------
+// Component-specific spacing values
+$spacing-section: $spacing-16; // Spacing between major sections
+$spacing-component: $spacing-8; // Spacing between components
+$spacing-element: $spacing-4; // Spacing between elements within a component
+$spacing-inline: $spacing-2; // Spacing for inline elements (badges, icons)
+
+// -----------------------------------------------------------------------------
+// Layout Spacing
+// -----------------------------------------------------------------------------
+$spacing-page-padding-mobile: $spacing-4; // 16px
+$spacing-page-padding-tablet: $spacing-6; // 24px
+$spacing-page-padding-desktop: $spacing-8; // 32px
+
+$spacing-container-max-width: 1200px;
+$spacing-narrow-max-width: 800px;
+$spacing-wide-max-width: 1400px;
+
+// -----------------------------------------------------------------------------
+// Card & Panel Spacing
+// -----------------------------------------------------------------------------
+$spacing-card-padding: $spacing-6; // 24px
+$spacing-card-padding-sm: $spacing-4; // 16px
+$spacing-card-padding-lg: $spacing-8; // 32px
+$spacing-card-gap: $spacing-4; // Gap between cards
+
+// -----------------------------------------------------------------------------
+// Header & Navigation Spacing
+// -----------------------------------------------------------------------------
+$spacing-header-height: 80px; // Fixed header height
+$spacing-nav-height: 56px; // Fixed navigation bar height
+$spacing-header-padding: $spacing-5; // 20px
+$spacing-nav-padding: $spacing-4; // 16px
+$spacing-nav-item-gap: $spacing-2; // Gap between nav items
+
+// -----------------------------------------------------------------------------
+// Footer Spacing
+// -----------------------------------------------------------------------------
+$spacing-footer-padding: $spacing-8; // 32px
+$spacing-footer-padding-mobile: $spacing-6; // 24px
+
+// -----------------------------------------------------------------------------
+// Form Spacing
+// -----------------------------------------------------------------------------
+$spacing-form-field-gap: $spacing-4; // Gap between form fields
+$spacing-input-padding-vertical: $spacing-3; // 12px
+$spacing-input-padding-horizontal: $spacing-4; // 16px
+$spacing-label-margin: $spacing-2; // Margin below labels
+
+// -----------------------------------------------------------------------------
+// Modal & Overlay Spacing
+// -----------------------------------------------------------------------------
+$spacing-modal-padding: $spacing-6; // 24px
+$spacing-modal-padding-mobile: $spacing-4; // 16px
+$spacing-modal-gap: $spacing-4; // Gap between modal elements
+
+// -----------------------------------------------------------------------------
+// Breadcrumb Spacing
+// -----------------------------------------------------------------------------
+$spacing-breadcrumb-padding: $spacing-3; // 12px
+$spacing-breadcrumb-gap: $spacing-2; // Gap between items
+
+// -----------------------------------------------------------------------------
+// Code Block Spacing
+// -----------------------------------------------------------------------------
+$spacing-code-padding: $spacing-4; // 16px
+$spacing-code-margin: $spacing-4; // 16px
+
+// -----------------------------------------------------------------------------
+// List Spacing
+// -----------------------------------------------------------------------------
+$spacing-list-item-padding: $spacing-3; // 12px
+$spacing-list-gap: $spacing-2; // Gap between list items
+
+// -----------------------------------------------------------------------------
+// Icon Spacing
+// -----------------------------------------------------------------------------
+$spacing-icon-gap: $spacing-2; // Gap between icon and text
+$spacing-icon-size-sm: 16px;
+$spacing-icon-size-md: 24px;
+$spacing-icon-size-lg: 32px;
+
+// -----------------------------------------------------------------------------
+// Grid & Column Spacing
+// -----------------------------------------------------------------------------
+$spacing-grid-gap: $spacing-6; // 24px
+$spacing-grid-gap-mobile: $spacing-4; // 16px
+$spacing-column-gap: $spacing-4; // 16px
+
+// -----------------------------------------------------------------------------
+// Z-Index Scale
+// -----------------------------------------------------------------------------
+// Organized z-index values for stacking contexts
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;
+$z-index-notification: 1080;
+
+// -----------------------------------------------------------------------------
+// Helper Map (for generating utility classes if needed)
+// -----------------------------------------------------------------------------
+$spacing-scale: (
+  '0': $spacing-0,
+  '1': $spacing-1,
+  '2': $spacing-2,
+  '3': $spacing-3,
+  '4': $spacing-4,
+  '5': $spacing-5,
+  '6': $spacing-6,
+  '7': $spacing-7,
+  '8': $spacing-8,
+  '10': $spacing-10,
+  '12': $spacing-12,
+  '16': $spacing-16,
+  '20': $spacing-20,
+  '24': $spacing-24,
+  '32': $spacing-32
+);

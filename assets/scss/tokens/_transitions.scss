@@ -1,0 +1,214 @@
+// =============================================================================
+// TRANSITION TOKENS
+// =============================================================================
+// Design tokens for animations, transitions, and timing
+
+// -----------------------------------------------------------------------------
+// Transition Durations
+// -----------------------------------------------------------------------------
+// Time values for consistent animation speeds
+$duration-instant: 0ms;
+$duration-fast: 100ms;
+$duration-base: 200ms;
+$duration-moderate: 300ms;
+$duration-slow: 400ms;
+$duration-slower: 600ms;
+$duration-slowest: 800ms;
+
+// Semantic durations
+$duration-hover: $duration-fast;
+$duration-focus: $duration-fast;
+$duration-fade: $duration-base;
+$duration-slide: $duration-moderate;
+$duration-modal: $duration-moderate;
+$duration-collapse: $duration-moderate;
+$duration-page: $duration-slow;
+
+// -----------------------------------------------------------------------------
+// Transition Timing Functions (Easing)
+// -----------------------------------------------------------------------------
+// Standard easing curves
+$ease-linear: linear;
+$ease-in: cubic-bezier(0.4, 0, 1, 1);
+$ease-out: cubic-bezier(0, 0, 0.2, 1);
+$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+// Custom easing curves
+$ease-in-quad: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+$ease-in-cubic: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+$ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+$ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+$ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+$ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+
+// Bounce and elastic effects
+$ease-in-back: cubic-bezier(0.6, -0.28, 0.735, 0.045);
+$ease-out-back: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+$ease-in-out-back: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+// Default easing
+$ease-default: $ease-out;
+
+// Semantic easing
+$ease-interactive: $ease-out; // For hovers, clicks
+$ease-entrance: $ease-out; // For elements appearing
+$ease-exit: $ease-in; // For elements disappearing
+$ease-smooth: $ease-in-out; // For smooth transitions
+
+// -----------------------------------------------------------------------------
+// Transition Properties
+// -----------------------------------------------------------------------------
+// Common properties to transition
+$transition-all: all;
+$transition-opacity: opacity;
+$transition-transform: transform;
+$transition-color: color;
+$transition-background: background-color;
+$transition-border: border-color;
+$transition-box-shadow: box-shadow;
+$transition-width: width;
+$transition-height: height;
+
+// -----------------------------------------------------------------------------
+// Complete Transition Declarations
+// -----------------------------------------------------------------------------
+// Ready-to-use transition values
+
+// Basic transitions
+$transition-base: all $duration-base $ease-default;
+$transition-fast: all $duration-fast $ease-default;
+$transition-slow: all $duration-slow $ease-default;
+
+// Property-specific transitions
+$transition-opacity: opacity $duration-base $ease-default;
+$transition-transform: transform $duration-base $ease-default;
+$transition-color: color $duration-base $ease-default;
+$transition-background: background-color $duration-base $ease-default;
+$transition-border: border-color $duration-base $ease-default;
+$transition-shadow: box-shadow $duration-base $ease-default;
+
+// Component-specific transitions
+$transition-button: background-color $duration-hover $ease-interactive,
+                   color $duration-hover $ease-interactive,
+                   border-color $duration-hover $ease-interactive,
+                   box-shadow $duration-hover $ease-interactive;
+
+$transition-link: color $duration-hover $ease-interactive;
+
+$transition-input: border-color $duration-focus $ease-interactive,
+                  box-shadow $duration-focus $ease-interactive;
+
+$transition-card: box-shadow $duration-base $ease-interactive,
+                 transform $duration-base $ease-interactive;
+
+$transition-modal: opacity $duration-modal $ease-smooth,
+                  transform $duration-modal $ease-smooth;
+
+$transition-dropdown: opacity $duration-base $ease-entrance,
+                     transform $duration-base $ease-entrance;
+
+$transition-tooltip: opacity $duration-fast $ease-entrance,
+                    transform $duration-fast $ease-entrance;
+
+$transition-fade: opacity $duration-fade $ease-smooth;
+
+$transition-slide: transform $duration-slide $ease-smooth;
+
+// Navigation transitions
+$transition-nav-item: background-color $duration-hover $ease-interactive,
+                     color $duration-hover $ease-interactive,
+                     border-color $duration-hover $ease-interactive;
+
+// Focus transitions
+$transition-focus: outline $duration-focus $ease-default,
+                  box-shadow $duration-focus $ease-default;
+
+// -----------------------------------------------------------------------------
+// Animation Delays
+// -----------------------------------------------------------------------------
+// Stagger delays for sequential animations
+$delay-none: 0ms;
+$delay-short: 50ms;
+$delay-base: 100ms;
+$delay-medium: 150ms;
+$delay-long: 200ms;
+$delay-longer: 300ms;
+
+// -----------------------------------------------------------------------------
+// Animation Iteration Counts
+// -----------------------------------------------------------------------------
+$iteration-once: 1;
+$iteration-twice: 2;
+$iteration-thrice: 3;
+$iteration-infinite: infinite;
+
+// -----------------------------------------------------------------------------
+// Animation Fill Modes
+// -----------------------------------------------------------------------------
+$fill-none: none;
+$fill-forwards: forwards;
+$fill-backwards: backwards;
+$fill-both: both;
+
+// -----------------------------------------------------------------------------
+// Animation Directions
+// -----------------------------------------------------------------------------
+$direction-normal: normal;
+$direction-reverse: reverse;
+$direction-alternate: alternate;
+$direction-alternate-reverse: alternate-reverse;
+
+// -----------------------------------------------------------------------------
+// Animation Play States
+// -----------------------------------------------------------------------------
+$play-state-running: running;
+$play-state-paused: paused;
+
+// -----------------------------------------------------------------------------
+// Transform Origins
+// -----------------------------------------------------------------------------
+// For scale and rotate transforms
+$origin-center: center;
+$origin-top: top;
+$origin-top-right: top right;
+$origin-right: right;
+$origin-bottom-right: bottom right;
+$origin-bottom: bottom;
+$origin-bottom-left: bottom left;
+$origin-left: left;
+$origin-top-left: top left;
+
+// -----------------------------------------------------------------------------
+// Keyframe Animation Names
+// -----------------------------------------------------------------------------
+// Common animation names (keyframes defined elsewhere)
+$animation-fade-in: fadeIn;
+$animation-fade-out: fadeOut;
+$animation-slide-in: slideIn;
+$animation-slide-out: slideOut;
+$animation-scale-in: scaleIn;
+$animation-scale-out: scaleOut;
+$animation-spin: spin;
+$animation-pulse: pulse;
+$animation-bounce: bounce;
+$animation-shake: shake;
+
+// -----------------------------------------------------------------------------
+// Performance Hints
+// -----------------------------------------------------------------------------
+// CSS properties that trigger GPU acceleration
+$will-change-transform: transform;
+$will-change-opacity: opacity;
+$will-change-auto: auto;
+
+// Backface visibility for 3D transforms
+$backface-visible: visible;
+$backface-hidden: hidden;
+
+// -----------------------------------------------------------------------------
+// Reduced Motion Support
+// -----------------------------------------------------------------------------
+// Values for prefers-reduced-motion media query
+// These should be used to respect user accessibility preferences
+$reduced-duration: 0.01ms;
+$reduced-transition: none;

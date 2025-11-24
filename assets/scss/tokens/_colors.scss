@@ -1,0 +1,145 @@
+// =============================================================================
+// COLOR TOKENS
+// =============================================================================
+// Design tokens for all colors used in the application
+// These values are used to generate CSS custom properties in themes
+
+// -----------------------------------------------------------------------------
+// Brand Colors
+// -----------------------------------------------------------------------------
+$color-primary: #3f3685;
+$color-primary-light: #5f56a5;
+$color-primary-dark: #2f2863;
+
+$color-accent: #bd27b9;
+$color-accent-light: #dd47d9;
+$color-accent-dark: #9d07a9;
+
+$color-secondary: #80ba27;
+$color-secondary-light: #a0da47;
+$color-secondary-dark: #609a07;
+
+// -----------------------------------------------------------------------------
+// Semantic Colors
+// -----------------------------------------------------------------------------
+$color-success: #28a745;
+$color-success-light: #48c765;
+$color-success-dark: #188725;
+
+$color-info: #17a2b8;
+$color-info-light: #37c2d8;
+$color-info-dark: #108298;
+
+$color-warning: #ffc107;
+$color-warning-light: #ffdb47;
+$color-warning-dark: #dfa100;
+
+$color-error: #dc3545;
+$color-error-light: #fc5565;
+$color-error-dark: #bc1525;
+
+// -----------------------------------------------------------------------------
+// Neutral Scale (Light Theme Base)
+// -----------------------------------------------------------------------------
+// 8-step gray scale for light theme
+$color-gray-50: #f8f9fa;
+$color-gray-100: #f1f3f4;
+$color-gray-200: #e9ecef;
+$color-gray-300: #dee2e6;
+$color-gray-400: #ced4da;
+$color-gray-500: #adb5bd;
+$color-gray-600: #6c757d;
+$color-gray-700: #495057;
+$color-gray-800: #343a40;
+$color-gray-900: #212529;
+
+// Pure colors
+$color-white: #ffffff;
+$color-black: #000000;
+
+// -----------------------------------------------------------------------------
+// Dark Theme Adjustments
+// -----------------------------------------------------------------------------
+// Adjusted colors for dark theme (higher luminance)
+$color-dark-primary: #7d76c5;
+$color-dark-accent: #ed67e9;
+$color-dark-secondary: #b0ea67;
+
+// Dark theme neutral scale (inverted)
+$color-dark-gray-50: #1a1d21;
+$color-dark-gray-100: #23262a;
+$color-dark-gray-200: #2d3136;
+$color-dark-gray-300: #3a3f46;
+$color-dark-gray-400: #4a5058;
+$color-dark-gray-500: #6c757d;
+$color-dark-gray-600: #adb5bd;
+$color-dark-gray-700: #cbd2d9;
+$color-dark-gray-800: #e1e4e8;
+$color-dark-gray-900: #f6f8fa;
+
+// -----------------------------------------------------------------------------
+// High Contrast Theme
+// -----------------------------------------------------------------------------
+// WCAG AAA compliant colors (7:1 contrast ratio)
+$color-hc-primary: #1a0f5c;
+$color-hc-accent: #7d0979;
+$color-hc-text: #000000;
+$color-hc-background: #ffffff;
+$color-hc-border: #000000;
+
+// -----------------------------------------------------------------------------
+// Transparent Overlays
+// -----------------------------------------------------------------------------
+$color-overlay-light: rgba(255, 255, 255, 0.9);
+$color-overlay-dark: rgba(0, 0, 0, 0.8);
+$color-overlay-medium: rgba(0, 0, 0, 0.5);
+
+// -----------------------------------------------------------------------------
+// Code Block Colors (Syntax Highlighting)
+// -----------------------------------------------------------------------------
+// GitHub-style syntax highlighting
+$color-code-background: #f6f8fa;
+$color-code-border: #e1e4e8;
+$color-code-text: #24292e;
+$color-code-comment: #6a737d;
+$color-code-keyword: #d73a49;
+$color-code-string: #032f62;
+$color-code-function: #6f42c1;
+$color-code-number: #005cc5;
+$color-code-operator: #d73a49;
+$color-code-punctuation: #24292e;
+
+// Dark theme code colors
+$color-code-dark-background: #282c34;
+$color-code-dark-border: #3a3f4b;
+$color-code-dark-text: #abb2bf;
+$color-code-dark-comment: #5c6370;
+$color-code-dark-keyword: #c678dd;
+$color-code-dark-string: #98c379;
+$color-code-dark-function: #61afef;
+$color-code-dark-number: #d19a66;
+
+// -----------------------------------------------------------------------------
+// Border Colors
+// -----------------------------------------------------------------------------
+$color-border-light: #e9ecef;
+$color-border-medium: #dee2e6;
+$color-border-dark: #adb5bd;
+
+// -----------------------------------------------------------------------------
+// Focus Colors
+// -----------------------------------------------------------------------------
+$color-focus: $color-accent;
+$color-focus-ring: rgba($color-accent, 0.25);
+
+// -----------------------------------------------------------------------------
+// Link Colors
+// -----------------------------------------------------------------------------
+$color-link: #0366d6;
+$color-link-hover: #0250b4;
+$color-link-visited: #6f42c1;
+
+// Dark theme links
+$color-dark-link: #58a6ff;
+$color-dark-link-hover: #78b6ff;
+$color-dark-link-visited: #bc8cff;

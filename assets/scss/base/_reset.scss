@@ -1,0 +1,158 @@
+// =============================================================================
+// CSS RESET
+// =============================================================================
+// Modern CSS reset for consistent cross-browser styling
+
+// Box sizing reset
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Remove default margins
+* {
+  margin: 0;
+}
+
+// HTML and body defaults
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100%;
+  line-height: 1.5;
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Typography resets
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+address,
+hr,
+dl,
+ol,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+// List resets
+ol,
+ul {
+  list-style: none;
+}
+
+// Image defaults
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+// Form element resets
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+// Remove default button styling
+button::-moz-focus-inner {
+  border: 0;
+}
+
+// Table resets
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+// Remove default fieldset styling
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+// Prevent text overflow
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+// Link reset
+a {
+  text-decoration: inherit;
+  color: inherit;
+}
+
+// Abbr reset
+abbr[title] {
+  text-decoration: none;
+  cursor: help;
+}
+
+// Remove default summary marker
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+// HR reset
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-divider);
+  margin: 1rem 0;
+}
+
+// Preformatted text
+pre,
+code,
+kbd,
+samp {
+  font-family: var(--font-family-mono);
+  font-size: 1em;
+}
+
+// Template and slot resets
+template,
+[hidden] {
+  display: none;
+}

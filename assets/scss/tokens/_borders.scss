@@ -1,0 +1,179 @@
+// =============================================================================
+// BORDER TOKENS
+// =============================================================================
+// Design tokens for borders, border radius, and outlines
+
+// -----------------------------------------------------------------------------
+// Border Widths
+// -----------------------------------------------------------------------------
+$border-width-none: 0;
+$border-width-thin: 1px;
+$border-width-base: 2px;
+$border-width-thick: 3px;
+$border-width-heavy: 4px;
+
+// Semantic border widths
+$border-width-default: $border-width-thin;
+$border-width-focus: $border-width-base;
+$border-width-divider: $border-width-thin;
+
+// -----------------------------------------------------------------------------
+// Border Styles
+// -----------------------------------------------------------------------------
+$border-style-none: none;
+$border-style-solid: solid;
+$border-style-dashed: dashed;
+$border-style-dotted: dotted;
+$border-style-double: double;
+
+// Default border style
+$border-style-default: $border-style-solid;
+
+// -----------------------------------------------------------------------------
+// Border Radius
+// -----------------------------------------------------------------------------
+// Rounded corner values for consistent UI
+$border-radius-none: 0;
+$border-radius-sm: 3px;
+$border-radius-base: 4px;
+$border-radius-md: 6px;
+$border-radius-lg: 8px;
+$border-radius-xl: 12px;
+$border-radius-2xl: 16px;
+$border-radius-3xl: 24px;
+$border-radius-full: 9999px; // Perfect circles/pills
+
+// Semantic border radius
+$border-radius-default: $border-radius-base;
+$border-radius-button: $border-radius-base;
+$border-radius-card: $border-radius-md;
+$border-radius-modal: $border-radius-lg;
+$border-radius-input: $border-radius-base;
+$border-radius-badge: $border-radius-full;
+$border-radius-avatar: $border-radius-full;
+
+// -----------------------------------------------------------------------------
+// Semantic Borders
+// -----------------------------------------------------------------------------
+// Complete border declarations for common use cases
+$border-default: $border-width-thin $border-style-solid;
+$border-thick: $border-width-thick $border-style-solid;
+$border-dashed: $border-width-thin $border-style-dashed;
+$border-dotted: $border-width-thin $border-style-dotted;
+
+// -----------------------------------------------------------------------------
+// Outline Widths
+// -----------------------------------------------------------------------------
+// For focus indicators and accessibility
+$outline-width-thin: 1px;
+$outline-width-base: 2px;
+$outline-width-thick: 3px;
+$outline-width-heavy: 4px;
+
+// Default outline width
+$outline-width-default: $outline-width-base;
+$outline-width-focus: $outline-width-base;
+
+// -----------------------------------------------------------------------------
+// Outline Styles
+// -----------------------------------------------------------------------------
+$outline-style-none: none;
+$outline-style-solid: solid;
+$outline-style-dashed: dashed;
+$outline-style-dotted: dotted;
+$outline-style-double: double;
+
+// Default outline style
+$outline-style-default: $outline-style-solid;
+
+// -----------------------------------------------------------------------------
+// Outline Offset
+// -----------------------------------------------------------------------------
+// Distance between element and outline
+$outline-offset-none: 0;
+$outline-offset-sm: 1px;
+$outline-offset-base: 2px;
+$outline-offset-md: 3px;
+$outline-offset-lg: 4px;
+
+// Default outline offset
+$outline-offset-default: $outline-offset-base;
+$outline-offset-focus: $outline-offset-base;
+
+// -----------------------------------------------------------------------------
+// Divider Styles
+// -----------------------------------------------------------------------------
+// For separating content sections
+$divider-width: $border-width-thin;
+$divider-style: $border-style-solid;
+$divider-vertical-width: $border-width-thin;
+
+// -----------------------------------------------------------------------------
+// Table Borders
+// -----------------------------------------------------------------------------
+$table-border-width: $border-width-thin;
+$table-border-style: $border-style-solid;
+
+// -----------------------------------------------------------------------------
+// Focus Ring Configuration
+// -----------------------------------------------------------------------------
+// Complete focus indicator setup
+$focus-ring-width: $outline-width-base;
+$focus-ring-offset: $outline-offset-base;
+$focus-ring-style: $outline-style-solid;
+
+// -----------------------------------------------------------------------------
+// Component-Specific Borders
+// -----------------------------------------------------------------------------
+
+// Card borders
+$card-border-width: $border-width-thin;
+$card-border-radius: $border-radius-card;
+
+// Button borders
+$button-border-width: $border-width-thin;
+$button-border-radius: $border-radius-button;
+
+// Input borders
+$input-border-width: $border-width-thin;
+$input-border-radius: $border-radius-input;
+$input-border-width-focus: $border-width-base;
+
+// Modal borders
+$modal-border-width: $border-width-none;
+$modal-border-radius: $modal-border-radius;
+
+// Badge borders
+$badge-border-width: $border-width-none;
+$badge-border-radius: $border-radius-badge;
+
+// Dropdown borders
+$dropdown-border-width: $border-width-thin;
+$dropdown-border-radius: $border-radius-md;
+
+// Tooltip borders
+$tooltip-border-width: $border-width-none;
+$tooltip-border-radius: $border-radius-base;
+
+// Breadcrumb borders
+$breadcrumb-border-width: $border-width-none;
+$breadcrumb-border-radius: $border-radius-md;
+
+// Code block borders
+$code-border-width: $border-width-thin;
+$code-border-radius: $border-radius-base;
+$code-block-border-radius: $border-radius-md;
+
+// Navigation borders
+$nav-border-width: $border-width-none;
+$nav-item-border-width: $border-width-base; // For active indicators
+
+// -----------------------------------------------------------------------------
+// Border Color Opacity
+// -----------------------------------------------------------------------------
+// Alpha values for transparent borders
+$border-opacity-10: 0.1;
+$border-opacity-20: 0.2;
+$border-opacity-30: 0.3;
+$border-opacity-40: 0.4;
+$border-opacity-50: 0.5;

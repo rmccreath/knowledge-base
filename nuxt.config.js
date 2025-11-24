@@ -97,6 +97,7 @@ export default {
    ** Global CSS
    */
   css: [
+    '@/assets/scss/main.scss',
     '@/assets/css/code-blocks.css'
   ],
   /*
@@ -106,7 +107,8 @@ export default {
   plugins: [
     { src: "@/plugins/eva-icons", mode: "client" },  // Client-side only to avoid SSR window errors
     { src: "@/plugins/prism.client.js", mode: "client" },  // Prism syntax highlighting (client-side only)
-    "@/plugins/google-analytics"
+    "@/plugins/google-analytics",
+    "@/plugins/theme.js"  // Theme management plugin
   ],
   /*
    ** Auto import components
@@ -116,7 +118,9 @@ export default {
   /*
    ** Nuxt.js dev-modules
    */
-  buildModules: [],
+  buildModules: [
+    '@nuxtjs/style-resources'
+  ],
   /*
    ** Nuxt.js modules
    */
@@ -125,6 +129,16 @@ export default {
     "bootstrap-vue/nuxt",
     "@nuxtjs/axios",
   ],
+  /*
+   ** Style Resources Configuration
+   ** Globally inject SCSS tokens and mixins
+   */
+  styleResources: {
+    scss: [
+      '@/assets/scss/tokens/_index.scss',
+      '@/assets/scss/mixins/_index.scss'
+    ]
+  },
   /*
    ** Build configuration
    ** See https://nuxtjs.org/api/configuration-build/

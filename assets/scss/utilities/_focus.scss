@@ -1,0 +1,58 @@
+// =============================================================================
+// FOCUS UTILITY CLASSES
+// =============================================================================
+// Utility classes for focus management
+
+@import '../tokens/index';
+@import '../mixins/focus';
+
+// Universal focus-visible styling
+*:focus-visible {
+  outline: $outline-width-focus solid var(--color-focus);
+  outline-offset: $outline-offset-focus;
+}
+
+// Remove default focus for mouse users
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// Focus utility classes
+.focus\:ring {
+  @include focus-ring;
+}
+
+.focus\:outline {
+  @include focus-visible;
+}
+
+// Skip to content link (accessibility)
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  z-index: $z-index-notification;
+  padding: $spacing-3 $spacing-4;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  border-radius: 0 0 $border-radius-base 0;
+  transform: translateY(-100%);
+  transition: transform $duration-fast $ease-out;
+
+  &:focus {
+    transform: translateY(40px);
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+// Focus-within utility
+.focus-within\:ring {
+  @include focus-within;
+}
+
+// No focus utility (use sparingly)
+.no-focus {
+  @include no-focus;
+}

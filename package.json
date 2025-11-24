@@ -25,5 +25,8 @@
     "vue-eva-icons": "^1.1.1",
     "vue-markdown": "^2.1.2",
     "vue-multiselect": "^2.1.7"
+  },
+  "devDependencies": {
+    "@nuxtjs/style-resources": "^1.2.2"
   }
 }

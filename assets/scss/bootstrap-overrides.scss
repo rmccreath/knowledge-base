@@ -1,0 +1,277 @@
+// =============================================================================
+// BOOTSTRAP VUE OVERRIDES
+// =============================================================================
+// Override Bootstrap Vue defaults with our design tokens
+
+@import 'tokens/index';
+@import 'mixins/index';
+
+// -----------------------------------------------------------------------------
+// Bootstrap Variable Overrides
+// -----------------------------------------------------------------------------
+// Override Bootstrap's default variables with our design tokens
+// These should be imported BEFORE Bootstrap itself in nuxt.config.js
+
+// Colors
+$primary: $color-primary;
+$secondary: $color-secondary;
+$success: $color-success;
+$info: $color-info;
+$warning: $color-warning;
+$danger: $color-error;
+
+// Typography
+$font-family-base: $font-family-sans;
+$font-family-monospace: $font-family-mono;
+$font-size-base: $font-size-base;
+$line-height-base: $line-height-base;
+
+// Spacing
+$spacer: $spacing-unit;
+
+// Borders
+$border-radius: $border-radius-base;
+$border-radius-sm: $border-radius-sm;
+$border-radius-lg: $border-radius-lg;
+$border-width: $border-width-default;
+
+// Shadows
+$box-shadow: $shadow-base;
+$box-shadow-sm: $shadow-sm;
+$box-shadow-lg: $shadow-lg;
+
+// Transitions
+$transition-base: $transition-base;
+$transition-fade: $transition-fade;
+
+// -----------------------------------------------------------------------------
+// Component Overrides (CSS custom properties)
+// -----------------------------------------------------------------------------
+// Override component styles after Bootstrap is loaded
+
+// Buttons
+.btn {
+  font-weight: $font-weight-button;
+  letter-spacing: $letter-spacing-button;
+  transition: $transition-button;
+  border-radius: $border-radius-button;
+
+  @include button-focus;
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.btn-primary {
+  background-color: var(--color-button-primary-bg);
+  border-color: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+
+  &:hover,
+  &:focus {
+    background-color: var(--color-button-primary-hover);
+    border-color: var(--color-button-primary-hover);
+  }
+}
+
+.btn-secondary {
+  background-color: var(--color-button-secondary-bg);
+  border-color: var(--color-button-secondary-bg);
+  color: var(--color-button-secondary-text);
+
+  &:hover,
+  &:focus {
+    background-color: var(--color-button-secondary-hover);
+    border-color: var(--color-button-secondary-hover);
+  }
+}
+
+// Cards
+.card {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-card-border);
+  border-radius: $border-radius-card;
+  box-shadow: var(--shadow-sm);
+  transition: $transition-card;
+}
+
+// Forms
+.form-control {
+  background-color: var(--color-input-bg);
+  border-color: var(--color-input-border);
+  color: var(--color-input-text);
+  border-radius: $border-radius-input;
+
+  &::placeholder {
+    color: var(--color-input-placeholder);
+  }
+
+  &:focus {
+    border-color: var(--color-input-border-focus);
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+  }
+
+  &:disabled,
+  &[readonly] {
+    background-color: var(--color-input-disabled-bg);
+    opacity: 1;
+  }
+}
+
+// Modals
+.modal-content {
+  background-color: var(--color-modal-bg);
+  border-color: var(--color-modal-border);
+  border-radius: $border-radius-modal;
+  box-shadow: var(--shadow-xl);
+}
+
+.modal-backdrop {
+  background-color: var(--color-modal-overlay);
+}
+
+// Nav
+.navbar {
+  background-color: var(--color-nav-bg);
+
+  .nav-link {
+    color: var(--color-nav-text);
+    transition: $transition-nav-item;
+
+    &:hover {
+      color: var(--color-nav-text-hover);
+    }
+
+    &.active {
+      color: var(--color-nav-active);
+      font-weight: $font-weight-bold;
+    }
+
+    @include link-focus;
+  }
+}
+
+// Badges
+.badge {
+  background-color: var(--color-badge-bg);
+  color: var(--color-badge-text);
+  border-radius: $border-radius-badge;
+  font-weight: $font-weight-badge;
+  letter-spacing: $letter-spacing-badge;
+}
+
+// Tooltips
+.tooltip {
+  .tooltip-inner {
+    background-color: var(--color-tooltip-bg);
+    color: var(--color-tooltip-text);
+    border-radius: $border-radius-base;
+    padding: $spacing-2 $spacing-3;
+  }
+}
+
+// Breadcrumbs
+.breadcrumb {
+  background-color: var(--color-breadcrumb-bg);
+  border-radius: $border-radius-md;
+  padding: $spacing-breadcrumb-padding;
+
+  .breadcrumb-item {
+    color: var(--color-breadcrumb-text);
+
+    a {
+      color: var(--color-breadcrumb-text);
+      transition: $transition-link;
+
+      &:hover {
+        color: var(--color-breadcrumb-text-hover);
+      }
+
+      @include link-focus;
+    }
+
+    &.active {
+      color: var(--color-text-primary);
+    }
+
+    + .breadcrumb-item::before {
+      color: var(--color-breadcrumb-separator);
+    }
+  }
+}
+
+// Dropdowns
+.dropdown-menu {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-border-medium);
+  border-radius: $border-radius-md;
+  box-shadow: var(--shadow-lg);
+}
+
+.dropdown-item {
+  color: var(--color-text-primary);
+  transition: $transition-base;
+
+  &:hover,
+  &:focus {
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+  }
+
+  &.active {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+  }
+}
+
+// Tables
+.table {
+  color: var(--color-text-primary);
+
+  th {
+    border-color: var(--color-border-medium);
+  }
+
+  td {
+    border-color: var(--color-border-light);
+  }
+}
+
+// Alerts
+.alert {
+  border-radius: $border-radius-base;
+  border-width: $border-width-default;
+}
+
+// Links
+a:not(.btn):not(.nav-link):not(.dropdown-item):not(.breadcrumb-item) {
+  color: var(--color-link);
+
+  &:hover {
+    color: var(--color-link-hover);
+  }
+
+  &:visited {
+    color: var(--color-link-visited);
+  }
+
+  @include link-focus;
+}
+
+// Focus visible for all Bootstrap components
+.btn,
+.form-control,
+.form-select,
+.form-check-input,
+.nav-link,
+.dropdown-item {
+  &:focus-visible {
+    outline: $outline-width-focus solid var(--color-focus);
+    outline-offset: $outline-offset-focus;
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}

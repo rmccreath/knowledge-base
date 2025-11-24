@@ -1,0 +1,137 @@
+// =============================================================================
+// FOCUS MIXINS
+// =============================================================================
+// Accessible focus indicator mixins for keyboard navigation
+
+@import '../tokens/index';
+
+// -----------------------------------------------------------------------------
+// Basic Focus Indicator
+// -----------------------------------------------------------------------------
+@mixin focus-indicator($color: var(--color-focus), $width: $outline-width-focus, $offset: $outline-offset-focus) {
+  outline: $width solid $color;
+  outline-offset: $offset;
+}
+
+// -----------------------------------------------------------------------------
+// Focus Visible (only for keyboard navigation)
+// -----------------------------------------------------------------------------
+@mixin focus-visible($color: var(--color-focus), $width: $outline-width-focus, $offset: $outline-offset-focus) {
+  &:focus-visible {
+    @include focus-indicator($color, $width, $offset);
+  }
+
+  // Remove default focus for mouse users
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Focus Ring (shadow-based focus indicator)
+// -----------------------------------------------------------------------------
+@mixin focus-ring($color: var(--color-focus), $opacity: 0.25) {
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba($color, $opacity);
+  }
+
+  &:focus:not(:focus-visible) {
+    box-shadow: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Button Focus
+// -----------------------------------------------------------------------------
+@mixin button-focus($color: var(--color-focus)) {
+  &:focus-visible {
+    outline: $outline-width-focus solid $color;
+    outline-offset: $outline-offset-focus;
+    box-shadow: 0 0 0 4px rgba($color, 0.15);
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Input Focus
+// -----------------------------------------------------------------------------
+@mixin input-focus($color: var(--color-primary)) {
+  &:focus {
+    border-color: $color;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba($color, 0.15);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Link Focus
+// -----------------------------------------------------------------------------
+@mixin link-focus($color: var(--color-focus)) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: 2px;
+    border-radius: $border-radius-sm;
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Card Focus
+// -----------------------------------------------------------------------------
+@mixin card-focus($color: var(--color-accent)) {
+  &:focus-visible {
+    outline: $outline-width-base solid $color;
+    outline-offset: 2px;
+    box-shadow: var(--shadow-md);
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// No Focus (for decorative elements)
+// -----------------------------------------------------------------------------
+@mixin no-focus {
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Skip Link Focus (for accessibility skip links)
+// -----------------------------------------------------------------------------
+@mixin skip-link-focus {
+  &:focus {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: $z-index-notification;
+    padding: $spacing-4;
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    text-decoration: none;
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Focus Within (for container focus states)
+// -----------------------------------------------------------------------------
+@mixin focus-within($color: var(--color-focus)) {
+  &:focus-within {
+    border-color: $color;
+    box-shadow: 0 0 0 2px rgba($color, 0.2);
+  }
+}

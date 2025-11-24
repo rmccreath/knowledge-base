@@ -1,0 +1,233 @@
+// =============================================================================
+// BUTTON MIXINS
+// =============================================================================
+// Reusable button styling patterns
+
+@import '../tokens/index';
+
+// -----------------------------------------------------------------------------
+// Base Button
+// -----------------------------------------------------------------------------
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-icon-gap;
+  padding: $spacing-input-padding-vertical $spacing-input-padding-horizontal;
+  font-family: var(--font-family-base);
+  font-size: $font-size-button;
+  font-weight: $font-weight-button;
+  letter-spacing: $letter-spacing-button;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  border: $border-width-default solid transparent;
+  border-radius: $border-radius-button;
+  transition: $transition-button;
+
+  &:disabled,
+  &.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  @include button-focus;
+}
+
+// -----------------------------------------------------------------------------
+// Button Variants
+// -----------------------------------------------------------------------------
+
+// Primary button
+@mixin button-primary {
+  @include button-base;
+  background-color: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+  border-color: var(--color-button-primary-bg);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-button-primary-hover);
+    border-color: var(--color-button-primary-hover);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+// Secondary button
+@mixin button-secondary {
+  @include button-base;
+  background-color: var(--color-button-secondary-bg);
+  color: var(--color-button-secondary-text);
+  border-color: var(--color-button-secondary-bg);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-button-secondary-hover);
+    border-color: var(--color-button-secondary-hover);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+// Outline button
+@mixin button-outline($color: var(--color-primary)) {
+  @include button-base;
+  background-color: transparent;
+  color: $color;
+  border-color: $color;
+
+  &:hover:not(:disabled) {
+    background-color: $color;
+    color: var(--color-text-inverse);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+// Ghost button (no border)
+@mixin button-ghost($color: var(--color-primary)) {
+  @include button-base;
+  background-color: transparent;
+  color: $color;
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    background-color: rgba($color, 0.1);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+// Link button (styled like a link)
+@mixin button-link($color: var(--color-link)) {
+  @include button-base;
+  background-color: transparent;
+  color: $color;
+  border-color: transparent;
+  text-decoration: underline;
+  padding: 0;
+
+  &:hover:not(:disabled) {
+    color: var(--color-link-hover);
+  }
+
+  &:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Button Sizes
+// -----------------------------------------------------------------------------
+@mixin button-sm {
+  padding: calc($spacing-input-padding-vertical * 0.75) calc($spacing-input-padding-horizontal * 0.75);
+  font-size: $font-size-button-sm;
+  border-radius: $border-radius-sm;
+}
+
+@mixin button-lg {
+  padding: calc($spacing-input-padding-vertical * 1.5) calc($spacing-input-padding-horizontal * 1.5);
+  font-size: $font-size-button-lg;
+  border-radius: $border-radius-lg;
+}
+
+// Full width button
+@mixin button-block {
+  display: flex;
+  width: 100%;
+}
+
+// Pill-shaped button
+@mixin button-pill {
+  border-radius: $border-radius-full;
+}
+
+// -----------------------------------------------------------------------------
+// Icon Button
+// -----------------------------------------------------------------------------
+@mixin button-icon($size: $spacing-icon-size-md) {
+  @include button-base;
+  width: $size + ($spacing-2 * 2);
+  height: $size + ($spacing-2 * 2);
+  padding: $spacing-2;
+  border-radius: $border-radius-full;
+
+  svg,
+  i {
+    width: $size;
+    height: $size;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Button Group
+// -----------------------------------------------------------------------------
+@mixin button-group($gap: 0) {
+  display: inline-flex;
+  gap: $gap;
+
+  > button,
+  > .btn {
+    &:not(:first-child):not(:last-child) {
+      border-radius: 0;
+    }
+
+    &:first-child {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    &:last-child {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    @if $gap == 0 {
+      &:not(:first-child) {
+        margin-left: -$border-width-default;
+      }
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Loading State
+// -----------------------------------------------------------------------------
+@mixin button-loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 1em;
+    height: 1em;
+    top: 50%;
+    left: 50%;
+    margin-top: -0.5em;
+    margin-left: -0.5em;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 0.6s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
