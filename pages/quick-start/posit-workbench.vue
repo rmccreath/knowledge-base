@@ -11,7 +11,7 @@
 
     <b-row class="pt-4">
       <b-col>
-        <h3>Quick Start - Posit Workbench</h3>
+        <h1>Quick Start - Posit Workbench</h1>
       </b-col>
     </b-row>
 
@@ -28,14 +28,12 @@
               guide will take you through:
               <ul class="mt-2">
                 <li>Setup</li>
-                <li><span @click="tabIndex = 1" class="link">Access</span></li>
+                <li><button @click="tabIndex = 1" class="link-button" type="button">Access</button></li>
                 <li>
-                  <span @click="tabIndex = 2" class="link">Best Practice</span>
+                  <button @click="tabIndex = 2" class="link-button" type="button">Best Practice</button>
                 </li>
                 <li>
-                  <span @click="tabIndex = 3" class="link"
-                    >Troubleshooting</span
-                  >
+                  <button @click="tabIndex = 3" class="link-button" type="button">Troubleshooting</button>
                 </li>
               </ul>
             </b-card-text>
@@ -344,6 +342,28 @@ export default {
 .link {
   color: #007bff;
   cursor: pointer;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-link);
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+  display: inline;
+}
+
+.link-button:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+.link-button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 .text-image {

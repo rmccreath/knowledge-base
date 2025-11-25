@@ -8,48 +8,66 @@
     body-class="search-modal-body"
     @shown="onModalShown"
     @hidden="onModalHidden"
+    aria-labelledby="search-modal-title"
+    aria-describedby="search-modal-description"
   >
     <div class="search-modal-container">
+      <!-- Visually hidden title and description for ARIA -->
+      <h2 id="search-modal-title" class="sr-only">Search Documentation</h2>
+      <p id="search-modal-description" class="sr-only">Search across all documentation pages. Use arrow keys to navigate results and Enter to select.</p>
+
       <!-- Search Input -->
       <div class="search-input-wrapper">
-        <eva-icon name="search-outline" fill="#6c757d" class="search-icon"></eva-icon>
+        <eva-icon name="search-outline" fill="#6c757d" class="search-icon" aria-hidden="true"></eva-icon>
         <input
           ref="searchInput"
           v-model="searchQuery"
           type="text"
           class="search-input"
           placeholder="Search documentation..."
+          aria-label="Search documentation"
+          aria-autocomplete="list"
+          aria-controls="search-results"
+          :aria-activedescendant="searchResults.length > 0 ? `result-${selectedIndex}` : null"
           @input="onSearchInput"
           @keydown.down.prevent="navigateResults(1)"
           @keydown.up.prevent="navigateResults(-1)"
           @keydown.enter="selectResult"
           @keydown.esc="closeModal"
         />
-        <button class="close-button" @click="closeModal">
-          <eva-icon name="close-outline" fill="#6c757d"></eva-icon>
+        <button class="close-button" @click="closeModal" aria-label="Close search modal">
+          <eva-icon name="close-outline" fill="#6c757d" aria-hidden="true"></eva-icon>
         </button>
       </div>
 
       <!-- Search Results -->
       <div v-if="searchQuery.length > 0" class="search-results">
-        <div v-if="searchResults.length === 0" class="no-results">
-          <eva-icon name="alert-circle-outline" fill="#adb5bd" width="48" height="48"></eva-icon>
+        <div v-if="searchResults.length === 0" class="no-results" role="status" aria-live="polite">
+          <eva-icon name="alert-circle-outline" fill="#adb5bd" width="48" height="48" aria-hidden="true"></eva-icon>
           <p>No results found for "{{ searchQuery }}"</p>
           <p class="no-results-hint">Try different keywords or check spelling</p>
         </div>
 
         <div v-else class="results-list">
-          <div class="results-header">
+          <div class="results-header" role="status" aria-live="polite">
             <span class="results-count">{{ searchResults.length }} result{{ searchResults.length !== 1 ? 's' : '' }}</span>
           </div>
 
           <div
-            v-for="(result, index) in searchResults"
-            :key="result.item.id"
-            :class="['result-item', { 'result-item-active': index === selectedIndex }]"
-            @click="navigateToResult(result.item)"
-            @mouseenter="selectedIndex = index"
+            id="search-results"
+            role="listbox"
+            aria-label="Search results"
           >
+            <div
+              v-for="(result, index) in searchResults"
+              :key="result.item.id"
+              :id="`result-${index}`"
+              :class="['result-item', { 'result-item-active': index === selectedIndex }]"
+              role="option"
+              :aria-selected="index === selectedIndex"
+              @click="navigateToResult(result.item)"
+              @mouseenter="selectedIndex = index"
+            >
             <div class="result-content">
               <div class="result-header">
                 <h5 class="result-title">
@@ -85,13 +103,14 @@
                 <span class="result-path">{{ result.item.urlPath }}</span>
               </div>
             </div>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Empty State / Help -->
       <div v-else class="search-help">
-        <eva-icon name="bulb-outline" fill="#adb5bd" width="48" height="48"></eva-icon>
+        <eva-icon name="bulb-outline" fill="#adb5bd" width="48" height="48" aria-hidden="true"></eva-icon>
         <h5>Quick Search</h5>
         <p>Start typing to search across all documentation</p>
         <div class="search-tips">
@@ -314,6 +333,19 @@ export default {
 </script>
 
 <style scoped>
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .search-modal-body {
   padding: 0;
 }

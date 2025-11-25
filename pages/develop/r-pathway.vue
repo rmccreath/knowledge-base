@@ -5,7 +5,7 @@
         <b-row no-gutters>
           <b-col sm="12" md="9">
             <b-card-body>
-              <h3>R Pathway</h3>
+              <h1>R Pathway</h1>
               <b-card-text>
                 Here is the pathway for learning and development in R.
               </b-card-text>

@@ -147,9 +147,17 @@ export default {
     loaders: {
       sass: {
         implementation: require("sass"),
+        sassOptions: {
+          api: 'modern-compiler',
+          silenceDeprecations: ['legacy-js-api', 'import']
+        }
       },
       scss: {
         implementation: require("sass"),
+        sassOptions: {
+          api: 'modern-compiler',
+          silenceDeprecations: ['legacy-js-api', 'import']
+        }
       },
     },
   },

@@ -5,7 +5,7 @@
         <b-row no-gutters>
           <b-col sm="12">
             <b-card-body>
-              <h3>Hey, you ready to learn?</h3>
+              <h1>Hey, you ready to learn?</h1>
               <b-card-text>
                 Welcome to the PHS Data Science Knowledge Base. It is here that
                 you'll find access to all resources related to Data Science (R,

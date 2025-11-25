@@ -1,12 +1,14 @@
 <template>
   <div class="app-container">
+        <!-- Skip to main content link for keyboard navigation -->
+        <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
         <!-- <head>
           <script src="https://cdn.lordicon.com/libs/frhvbuzj/lord-icon-2.0.2.js"></script>
         </head> -->
 
         <div class="header-container">
-          <header>
+          <header role="banner">
             <div class="container">
               <div class="d-flex justify-content-between align-items-center">
                 <div class="left">
@@ -16,12 +18,15 @@
                     alt="PHS Logo"
                     @click="$router.push('/')">
                 </div>
+                <div class="right">
+                  <ThemeSwitcher />
+                </div>
               </div>
             </div>
           </header>
         </div>
 
-        <div class="nav-container">
+        <nav class="nav-container" role="navigation" aria-label="Main navigation">
           <b-navbar toggleable="sm" type="dark">
             <div class="container">
               <b-navbar-brand
@@ -30,7 +35,7 @@
                   Data Science Knowledge Base
                 </b-navbar-brand>
 
-              <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
+              <b-navbar-toggle target="nav-collapse" aria-label="Toggle navigation menu"></b-navbar-toggle>
 
               <b-collapse id="nav-collapse" is-nav>
                 <b-navbar-nav class="ml-auto">
@@ -39,7 +44,7 @@
                   <NuxtLink to="/docs" tag="b-nav-item">Documentation</NuxtLink>
                   <NuxtLink to="/social" tag="b-nav-item">Social</NuxtLink>
 
-                  <b-nav-item v-b-modal.help-modal><eva-icon name="question-mark-circle-outline" fill="#fff"></eva-icon></b-nav-item>
+                  <b-nav-item v-b-modal.help-modal aria-label="Open help modal"><eva-icon name="question-mark-circle-outline" fill="#fff" aria-hidden="true"></eva-icon></b-nav-item>
                   <b-modal id="help-modal" size="lg" title="Help">
 
                     <p class="my-4"><strong>Training Request</strong> - If you can't find what you're looking for or have a specific training requirement, use this link to <a href="mailto:phs.staffdevelopment@phs.scot?Subject=DSKB - Training Request">email Staff Development.</a></p>
@@ -50,15 +55,15 @@
               </b-collapse>
             </div>
           </b-navbar>
-        </div>
+        </nav>
 
-      <div class="container body">
+      <main id="main-content" class="container body" role="main">
         <Nuxt />
-      </div>
+      </main>
 
-      <footer class="footer-container">
+      <footer class="footer-container" role="contentinfo">
         <div class="container my-3 d-flex justify-content-between align-items-center">
-          <div>
+          <nav aria-label="Footer navigation">
             <b-nav>
               <b-nav-item v-b-modal.accessibility-modal>Accessibility</b-nav-item>
               <b-nav-item v-b-modal.attribution-modal>Attributions</b-nav-item>
@@ -67,9 +72,9 @@
               <b-nav-item href="https://www.publichealthscotland.scot/our-privacy-notice/organisational-background/" target="_blank">Privacy notice</b-nav-item>
               <b-nav-item disabled>© Public Health Scotland</b-nav-item>
             </b-nav>
-          </div>
+          </nav>
           <div class="">
-            <b-button v-b-modal.feedback-modal class="feedback-button" pill><eva-icon name="message-square-outline" fill="#fff"></eva-icon></b-button>
+            <b-button v-b-modal.feedback-modal class="feedback-button" pill aria-label="Open feedback form"><eva-icon name="message-square-outline" fill="#fff" aria-hidden="true"></eva-icon></b-button>
           </div>
         </div>
       </footer>
@@ -216,6 +221,24 @@ img.logo{
 .feedback-button:focus{
   background-color: #3f3685;
   border-color: #3f3685;
+}
+
+/* Skip to content link for keyboard accessibility */
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  z-index: 999;
+  padding: 1rem 1.5rem;
+  background-color: #3f3685;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+  font-weight: 600;
+}
+
+.skip-to-content:focus {
+  left: 0;
+  top: 0;
 }
 
 /* Utility */

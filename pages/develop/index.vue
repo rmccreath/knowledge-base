@@ -7,7 +7,7 @@
         <b-col md="7">
           <b-card no-body class="overflow-hidden head-card"></b-card>
             <b-card-body>
-              <h3>Develop</h3>
+              <h1>Develop</h1>
               <b-card-text class="mb-4">
                 Training and support materials related to Data Science
               </b-card-text>
